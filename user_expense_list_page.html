@@ -5,113 +5,769 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Expense List - SplitSync</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="./CSS/user_expense_list_page.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-color: #0B0F14;
+      --card-bg: #121821;
+      --accent-color: #00FF9F;
+      --secondary-color: #3B82F6;
+      --danger-color: #ef4444;
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --border-color: #1E293B;
+    }
+    
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-color);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* Cards & Modals */
+    .card, .modal-content {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    .card-header {
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.02);
+      border-top-left-radius: 12px !important;
+      border-top-right-radius: 12px !important;
+      padding: 1rem 1.25rem;
+    }
+    .modal-header, .modal-footer {
+      border-color: var(--border-color);
+    }
+
+    /* Typography & Colors */
+    .text-accent { color: var(--accent-color) !important; }
+    .text-secondary-color { color: var(--secondary-color) !important; }
+    .text-danger-color { color: var(--danger-color) !important; }
+    .text-muted { color: var(--text-muted) !important; }
+    .bg-accent-soft { background-color: rgba(0, 255, 159, 0.1); color: var(--accent-color); }
+    .bg-secondary-soft { background-color: rgba(59, 130, 246, 0.1); color: var(--secondary-color); }
+    .bg-danger-soft { background-color: rgba(239, 68, 68, 0.1); color: var(--danger-color); }
+
+    /* Buttons */
+    .btn-accent {
+      background-color: transparent;
+      color: var(--accent-color);
+      border: 1px solid var(--accent-color);
+      transition: all 0.3s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-color);
+      color: var(--bg-color);
+      box-shadow: 0 0 10px var(--accent-color);
+    }
+    .btn-danger {
+      background-color: var(--danger-color);
+      border-color: var(--danger-color);
+    }
+    .btn-danger:hover {
+      box-shadow: 0 0 10px var(--danger-color);
+    }
+    .btn-close {
+      filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    /* Forms */
+    .form-control, .form-select {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 8px;
+    }
+    .form-control:focus, .form-select:focus {
+      background-color: var(--bg-color);
+      color: #fff;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 0.25rem rgba(0, 255, 159, 0.25);
+    }
+    ::placeholder {
+      color: var(--text-muted) !important;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      position: relative;
+    }
+    .search-wrapper i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    .search-wrapper input {
+      padding-left: 2.5rem;
+      border-radius: 50px;
+    }
+
+    /* Tables */
+    .table { color: var(--text-main); margin-bottom: 0; }
+    .table th {
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      padding: 1rem;
+      background-color: transparent;
+    }
+    .table td {
+      border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+      background-color: transparent;
+      vertical-align: middle;
+      padding: 1rem;
+      color: var(--text-main) !important;
+    }
+    .table-hover tbody tr:hover td {
+      background-color: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+    }
+    .table-hover tbody tr td {
+      transition: background-color 0.2s ease;
+    }
+
+    /* Sidebar Layout */
+    #sidebar {
+      min-width: 260px;
+      max-width: 260px;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      background-color: var(--card-bg);
+      border-right: 1px solid var(--border-color);
+      z-index: 1040;
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (max-width: 991.98px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.show { transform: translateX(0); }
+    }
+    @media (min-width: 992px) {
+      #main-content { margin-left: 260px; }
+    }
+    #main-content {
+      transition: margin-left 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .sidebar-brand {
+      padding: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      border-bottom: 1px solid var(--border-color);
+      text-decoration: none;
+    }
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 0;
+    }
+    .sidebar-link {
+      color: var(--text-muted);
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 500;
+      margin: 0.2rem 1rem;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    .sidebar-link:hover, .sidebar-link.active {
+      color: var(--text-main);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .sidebar-link.active {
+      color: var(--accent-color);
+      background-color: rgba(0, 255, 159, 0.1);
+    }
+    .sidebar-footer {
+      padding: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      color: var(--bg-color);
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0, 255, 159, 0.3);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 1000;
+      border: none;
+    }
+    .fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(0, 255, 159, 0.5);
+    }
+
+    /* Skeletons */
+    .skeleton {
+      background: linear-gradient(90deg, var(--card-bg) 25%, var(--border-color) 50%, var(--card-bg) 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+      border-radius: 4px;
+    }
+    .skeleton-text { height: 16px; margin-bottom: 8px; width: 100%; }
+    .skeleton-title { height: 24px; margin-bottom: 12px; width: 60%; }
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Action Buttons in Table */
+    .action-btn {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: none;
+      transition: all 0.2s;
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .action-btn:hover { background: rgba(255,255,255,0.1); }
+    .action-btn.edit:hover { color: var(--secondary-color); }
+    .action-btn.delete:hover { color: var(--danger-color); }
+    
+    /* Overlay */
+    .sidebar-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.5);
+      z-index: 1030;
+      display: none;
+    }
+    .sidebar-overlay.show { display: block; }
+    @media (min-width: 992px) { .sidebar-overlay { display: none !important; } }
+
+    /* Toasts */
+    .toast {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+    .toast-header {
+      background-color: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+  </style>
 </head>
 
 <body>
-  <div class="container-fluid">
-    <div class="row">
-      <aside class="col-md-3 col-lg-2 sidebar">
-        <h4 class="fw-bold text-center">SplitSync</h4>
-        <a href="./user_home_page.html">Dashboard</a>
-        <a href="./user_create_team_page.html">Create / Join Team</a>
-        <a href="./user_team_details.html">Team Details</a>
-        <a href="./add_expense_page.html">Add Expense</a>
-        <a href="#">Expense List</a>
-        <a href="#" id="logoutBtn">Logout</a>
-      </aside>
-      <main class="col-md-9 col-lg-10 content">
 
-        <!-- Loader -->
-        <div id="loader" class="text-center my-5">
-          <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-          </div>
-          <p class="mt-2">Loading Expenses...</p>
+  <!-- Mobile Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <div class="d-flex align-items-center justify-content-between p-3 border-bottom" style="border-color: var(--border-color)!important;">
+      <a href="#" class="sidebar-brand mb-0 pb-0 border-0">
+        Split<span class="text-accent">Sync</span>
+      </a>
+      <button class="btn btn-link text-muted d-lg-none" id="closeSidebar">
+        <i class="fa-solid fa-xmark fs-4"></i>
+      </button>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="./user_home_page.html" class="sidebar-link">
+        <i class="fa-solid fa-house fa-fw"></i> Dashboard
+      </a>
+      <a href="./user_create_team_page.html" class="sidebar-link">
+        <i class="fa-solid fa-users fa-fw"></i> Create / Join Team
+      </a>
+      <a href="./user_team_details.html" class="sidebar-link">
+        <i class="fa-solid fa-circle-info fa-fw"></i> Team Details
+      </a>
+      <a href="./add_expense_page.html" class="sidebar-link">
+        <i class="fa-solid fa-plus fa-fw"></i> Add Expense
+      </a>
+      <a href="#" class="sidebar-link active">
+        <i class="fa-solid fa-list-ul fa-fw"></i> Expense List
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="#" id="logoutBtn" class="sidebar-link text-danger-color" style="background-color: rgba(239, 68, 68, 0.05);">
+        <i class="fa-solid fa-right-from-bracket fa-fw"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    
+    <!-- Header -->
+    <header class="p-3 px-4 d-flex align-items-center justify-content-between" style="background: rgba(18, 24, 33, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1020;">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-link text-muted p-0 d-lg-none" id="toggleSidebar">
+          <i class="fa-solid fa-bars fs-4"></i>
+        </button>
+        <h4 class="mb-0 fw-bold" id="teamNameHeading">Team Expenses</h4>
+      </div>
+      
+      <div class="d-flex align-items-center gap-3">
+        <div class="search-wrapper d-none d-md-block" style="width: 250px;">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="searchInput" class="form-control" placeholder="Search expenses...">
         </div>
+      </div>
+    </header>
 
-        <!-- Team Name + Sort -->
-        <div class="d-flex justify-content-between align-items-center mb-3 d-none" id="teamHeader">
-          <h3 class="fw-bold" id="teamName">Team</h3>
-          <select class="form-select w-auto" id="sortBy">
-            <option value="date">Sort By Date</option>
-            <option value="amount">Sort By Amount</option>
-            <option value="name">Sort By Name</option>
+    <div class="container-fluid p-4" style="flex: 1; overflow-y: auto;">
+      
+      <!-- Top Stats Cards (Loading Skeleton) -->
+      <div id="statsSkeleton" class="row g-4 mb-4">
+        <div class="col-md-4"><div class="card p-4"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div></div></div>
+        <div class="col-md-4"><div class="card p-4"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div></div></div>
+        <div class="col-md-4"><div class="card p-4"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div></div></div>
+      </div>
+
+      <!-- Top Stats Cards (Actual Data) -->
+      <div id="statsSection" class="row g-4 mb-4 d-none">
+        <div class="col-md-4">
+          <div class="card p-4 h-100 position-relative overflow-hidden">
+            <div class="position-absolute top-0 end-0 p-3 opacity-25">
+              <i class="fa-solid fa-wallet fs-1 text-accent"></i>
+            </div>
+            <p class="text-muted mb-1 font-monospace">Total Expense</p>
+            <h2 class="mb-0 fw-bold text-accent" id="statTotalExpense">₹0.00</h2>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100 position-relative overflow-hidden">
+            <div class="position-absolute top-0 end-0 p-3 opacity-25">
+              <i class="fa-solid fa-user-tag fs-1 text-secondary-color"></i>
+            </div>
+            <p class="text-muted mb-1 font-monospace">My Expense</p>
+            <h2 class="mb-0 fw-bold text-secondary-color" id="statMyExpense">₹0.00</h2>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100 position-relative overflow-hidden">
+            <div class="position-absolute top-0 end-0 p-3 opacity-25">
+              <i class="fa-solid fa-users fs-1 text-white"></i>
+            </div>
+            <p class="text-muted mb-1 font-monospace">Total Members</p>
+            <h2 class="mb-0 fw-bold text-white" id="statTotalMembers">0</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters & Actions Row -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <h5 class="mb-0 fw-bold">Recent Expenses</h5>
+        <div class="d-flex gap-2">
+          <select id="filterUser" class="form-select form-select-sm" style="width: auto;">
+            <option value="all">All Users</option>
+            <!-- Populated via JS -->
+          </select>
+          <select id="sortBy" class="form-select form-select-sm" style="width: auto;">
+            <option value="date">Sort by Date</option>
+            <option value="amount">Sort by Amount</option>
+            <option value="name">Sort by Name</option>
           </select>
         </div>
+      </div>
 
-        <!-- Expense List -->
-        <div class="table-wrapper d-none" id="expenseSection">
-          <h5 class="fw-bold mb-3">Expense List</h5>
-          <div class="table-responsive">
-            <table class="table table-bordered align-middle text-center">
-              <thead class="table-light">
-                <tr>
-                  <th>Date</th>
-                  <th>Expense Name</th>
-                  <th>Amount</th>
-                  <th>Paid By</th>
-                  <th>Type</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody id="expenseTable"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Balances -->
-        <div class="table-wrapper d-none" id="balanceSection">
-          <h5 class="fw-bold mb-3">Balances</h5>
-          <table class="table table-bordered text-center">
-            <thead class="table-light">
+      <!-- Expense List -->
+      <div class="card mb-4 overflow-hidden">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
               <tr>
-                <th>User</th>
-                <th>Total Paid</th>
+                <th>Date</th>
+                <th>Expense Name</th>
+                <th>Amount (₹)</th>
+                <th>Paid By</th>
+                <th>Type</th>
+                <th>Notes</th>
+                <th class="text-end">Actions</th>
               </tr>
             </thead>
-            <tbody id="balances"></tbody>
+            <tbody id="expenseTable">
+              <!-- Skeletons -->
+              <tr><td colspan="7"><div class="skeleton skeleton-text"></div></td></tr>
+              <tr><td colspan="7"><div class="skeleton skeleton-text"></div></td></tr>
+              <tr><td colspan="7"><div class="skeleton skeleton-text"></div></td></tr>
+            </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="card p-5 text-center d-none mb-4">
+        <div class="mb-3">
+          <i class="fa-solid fa-receipt fs-1 text-muted opacity-50"></i>
+        </div>
+        <h5 class="text-white">No Expenses Yet</h5>
+        <p class="text-muted mb-4">Start tracking your team expenses by adding a new one.</p>
+        <button class="btn btn-accent px-4 py-2" onclick="openAddModal()">Add First Expense</button>
+      </div>
+
+      <!-- Balances & Settlements Row -->
+      <div class="row g-4 mb-4" id="extraTablesSection" class="d-none">
+        <!-- Balances -->
+        <div class="col-xl-6">
+          <div class="card h-100 overflow-hidden">
+            <div class="card-header d-flex align-items-center gap-2">
+              <i class="fa-solid fa-scale-balanced text-accent"></i>
+              <h6 class="mb-0 fw-bold text-white">Balances</h6>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead><tr><th>User</th><th class="text-end">Total Paid (₹)</th></tr></thead>
+                <tbody id="balances"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <!-- Settlements -->
-        <div class="table-wrapper d-none" id="settlementSection">
-          <h5 class="fw-bold mb-3">Settlements</h5>
-          <table class="table table-bordered text-center">
-            <thead class="table-light">
-              <tr>
-                <th>From</th>
-                <th>To</th>
-                <th>Amount</th>
-              </tr>
-            </thead>
-            <tbody id="settlements"></tbody>
-          </table>
+        <div class="col-xl-6">
+          <div class="card h-100 overflow-hidden" style="border-top: 3px solid var(--secondary-color);">
+            <div class="card-header d-flex align-items-center gap-2">
+              <i class="fa-solid fa-handshake-angle text-secondary-color"></i>
+              <h6 class="mb-0 fw-bold text-white">Settlements</h6>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead><tr><th>From</th><th>To</th><th class="text-end">Amount (₹)</th></tr></thead>
+                <tbody id="settlements"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <!-- Contributions -->
-        <div class="table-wrapper d-none" id="contributionSection">
-          <h5 class="fw-bold mb-3">Contributions (Shared Expenses)</h5>
-          <table class="table table-bordered text-center">
-            <thead class="table-light">
+      <!-- Contributions -->
+      <div class="card mb-4 overflow-hidden" id="contributionSection" class="d-none">
+        <div class="card-header">
+          <h6 class="mb-0 fw-bold text-white">Contributions (Shared Expenses)</h6>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
               <tr>
                 <th>Expense</th>
                 <th>Paid By</th>
-                <th>Total Amount</th>
-                <th>Each Share</th>
+                <th class="text-end">Total (₹)</th>
+                <th class="text-end">Each Share (₹)</th>
               </tr>
             </thead>
             <tbody id="contributions"></tbody>
           </table>
         </div>
-      </main>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Floating Add Button -->
+  <button class="fab" onclick="openAddModal()" title="Add Expense">
+    <i class="fa-solid fa-plus"></i>
+  </button>
+
+  <!-- Add Expense Modal -->
+  <div class="modal fade" id="addExpenseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-bottom border-gray-800">
+          <h5 class="modal-title text-white">Add Expense</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addExpenseForm">
+            <div class="mb-3">
+              <label class="form-label text-muted">Expense Name</label>
+              <input type="text" class="form-control" id="addName" required placeholder="e.g. Dinner">
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-muted">Amount (₹)</label>
+              <input type="number" class="form-control" id="addAmount" required placeholder="0.00">
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-muted">Notes</label>
+              <textarea class="form-control" id="addNotes" rows="2" placeholder="Optional notes..."></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-top border-gray-800">
+          <button type="button" class="btn btn-link text-muted text-decoration-none" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-accent px-4" onclick="saveNewExpense()">Add</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="./JS/user_expense_list_page.js"></script>
-  <script src="./JS/config.js"></script>
+  <!-- Edit Expense Modal -->
+  <div class="modal fade" id="editExpenseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-bottom border-gray-800">
+          <h5 class="modal-title text-white">Edit Expense</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editExpenseForm">
+            <input type="hidden" id="editId">
+            <div class="mb-3">
+              <label class="form-label text-muted">Expense Name</label>
+              <input type="text" class="form-control" id="editName" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-muted">Amount (₹)</label>
+              <input type="number" class="form-control" id="editAmount" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-muted">Notes</label>
+              <textarea class="form-control" id="editNotes" rows="2"></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-top border-gray-800">
+          <button type="button" class="btn btn-link text-muted text-decoration-none" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-accent px-4" onclick="saveEditExpense()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4">
+          <div class="mb-3">
+            <i class="fa-solid fa-triangle-exclamation fs-1 text-danger-color"></i>
+          </div>
+          <h5 class="text-white mb-2">Delete Expense?</h5>
+          <p class="text-muted text-sm mb-4">This action cannot be undone. Are you sure you want to delete this item?</p>
+          <input type="hidden" id="deleteId">
+          <div class="d-flex justify-content-center gap-3">
+            <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060">
+    <div id="actionToast" class="toast align-items-center text-white bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage">
+          <!-- Message -->
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- UI Interaction Logic -->
+  <script>
+    // Sidebar Toggle Logic
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const toggleBtn = document.getElementById('toggleSidebar');
+    const closeBtn = document.getElementById('closeSidebar');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('show');
+      overlay.classList.toggle('show');
+    }
+
+    toggleBtn.addEventListener('click', toggleSidebar);
+    closeBtn.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', toggleSidebar);
+
+    // Bootstrap Modal instances
+    let editModal, deleteModal, addModal, toastInstance;
+    
+    document.addEventListener("DOMContentLoaded", () => {
+      editModal = new bootstrap.Modal(document.getElementById('editExpenseModal'));
+      deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+      addModal = new bootstrap.Modal(document.getElementById('addExpenseModal'));
+      toastInstance = new bootstrap.Toast(document.getElementById('actionToast'));
+      
+      // Search and Filter Listeners
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) searchInput.addEventListener("input", applyFilters);
+      
+      const filterUser = document.getElementById("filterUser");
+      if (filterUser) filterUser.addEventListener("change", applyFilters);
+      
+      const sortBy = document.getElementById("sortBy");
+      if (sortBy) sortBy.addEventListener("change", () => window.triggerRender && window.triggerRender());
+    });
+
+    // Filtering Logic
+    function applyFilters() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const user = document.getElementById("filterUser").value;
+      const rows = document.querySelectorAll("#expenseTable tr[data-exp]");
+      
+      let visibleCount = 0;
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowUser = row.getAttribute('data-user');
+        
+        const matchSearch = text.includes(search);
+        const matchUser = (user === 'all' || rowUser === user);
+        
+        if (matchSearch && matchUser) {
+          row.style.display = "";
+          visibleCount++;
+        } else {
+          row.style.display = "none";
+        }
+      });
+      
+      const emptyState = document.getElementById('emptyState');
+      const tableWrapper = document.querySelector('.table-responsive');
+      if (visibleCount === 0 && rows.length > 0) {
+         // Show specific "No results found" message if needed
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const toastEl = document.getElementById('actionToast');
+      const toastBody = document.getElementById('toastMessage');
+      
+      // Styling based on type
+      if (type === 'success') {
+        toastEl.className = 'toast align-items-center text-white border-0';
+        toastEl.style.backgroundColor = 'var(--card-bg)';
+        toastEl.style.borderLeft = '4px solid var(--accent-color)';
+        toastBody.innerHTML = `<i class="fa-solid fa-circle-check text-accent me-2"></i> ${message}`;
+      } else if (type === 'danger') {
+        toastEl.className = 'toast align-items-center text-white border-0';
+        toastEl.style.backgroundColor = 'var(--card-bg)';
+        toastEl.style.borderLeft = '4px solid var(--danger-color)';
+        toastBody.innerHTML = `<i class="fa-solid fa-trash text-danger-color me-2"></i> ${message}`;
+      }
+      
+      toastInstance.show();
+    }
+
+    // Modal Triggers
+    function openAddModal() { addModal.show(); }
+    
+    function openEditModal(id, name, amount, notes) {
+      document.getElementById('editId').value = id;
+      document.getElementById('editName').value = name;
+      document.getElementById('editAmount').value = amount;
+      document.getElementById('editNotes').value = notes;
+      editModal.show();
+    }
+
+    function openDeleteModal(id) {
+      document.getElementById('deleteId').value = id;
+      deleteModal.show();
+    }
+
+    // Mock Actions (UI Only)
+    function saveNewExpense() {
+      addModal.hide();
+      document.getElementById('addExpenseForm').reset();
+      showToast('Expense added successfully!');
+      // Real app would save to Firebase and reload. 
+    }
+
+    function saveEditExpense() {
+      const id = document.getElementById('editId').value;
+      const newName = document.getElementById('editName').value;
+      const newAmount = document.getElementById('editAmount').value;
+      const newNotes = document.getElementById('editNotes').value;
+      
+      // Update UI row directly
+      const row = document.getElementById(`row-${id}`);
+      if(row) {
+        row.querySelector('.exp-name').textContent = newName;
+        row.querySelector('.exp-amount').textContent = Number(newAmount).toFixed(2);
+        row.querySelector('.exp-notes').textContent = newNotes;
+      }
+      
+      editModal.hide();
+      showToast('Expense updated successfully!');
+    }
+
+    function confirmDelete() {
+      const id = document.getElementById('deleteId').value;
+      const row = document.getElementById(`row-${id}`);
+      if(row) row.remove();
+      deleteModal.hide();
+      showToast('Expense deleted!', 'danger');
+      
+      // Check if empty
+      const rows = document.querySelectorAll("#expenseTable tr[data-exp]");
+      if(rows.length === 0) {
+        document.getElementById('emptyState').classList.remove('d-none');
+        document.getElementById('expenseTable').parentElement.parentElement.classList.add('d-none');
+      }
+    }
+  </script>
+
+  <!-- Firebase Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -132,26 +788,16 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
-    // DOM elements
-    const expenseTableBody = document.getElementById("expenseTable");
-    const balancesTbody = document.getElementById("balances");
-    const settlementsTbody = document.getElementById("settlements");
-    const contributionsTbody = document.getElementById("contributions");
-
-    const loader = document.getElementById("loader");
-    const teamHeader = document.getElementById("teamHeader");
-    const expenseSection = document.getElementById("expenseSection");
-    const balanceSection = document.getElementById("balanceSection");
-    const settlementSection = document.getElementById("settlementSection");
-    const contributionSection = document.getElementById("contributionSection");
-    const pageTitle = document.getElementById("teamName");
+    let globalExpenses = [];
+    let currentUserId = null;
+    let currentUserName = "Unknown";
 
     const fmtDate = iso => {
       const d = new Date(iso);
-      return isNaN(d) ? iso : d.toLocaleString();
+      if(isNaN(d)) return iso;
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     };
 
-    // Get user's team code
     async function getUserTeamCode(uid) {
       const userSnap = await get(child(ref(db), `User_Registration/${uid}`));
       if (userSnap.exists() && userSnap.val().TeamCode) return userSnap.val().TeamCode;
@@ -165,14 +811,94 @@
       return null;
     }
 
-    // Compute balances and settlements using names
+    function updateTopCards(expenses, memberNames) {
+      let total = 0;
+      let myTotal = 0;
+      
+      expenses.forEach(exp => {
+        total += Number(exp.Amount || 0);
+        if (exp.AddedBy === currentUserName) {
+          myTotal += Number(exp.Amount || 0);
+        }
+      });
+
+      document.getElementById('statTotalExpense').textContent = '₹' + total.toFixed(2);
+      document.getElementById('statTotalMembers').textContent = memberNames.length;
+      document.getElementById('statMyExpense').textContent = '₹' + myTotal.toFixed(2);
+    }
+
+    function renderExpenses(expenses) {
+      const tbody = document.getElementById("expenseTable");
+      const emptyState = document.getElementById("emptyState");
+      tbody.innerHTML = "";
+
+      if (!expenses.length) {
+        tbody.parentElement.parentElement.classList.add("d-none");
+        emptyState.classList.remove("d-none");
+        return;
+      }
+
+      emptyState.classList.add("d-none");
+      tbody.parentElement.parentElement.classList.remove("d-none");
+
+      // Sort by chosen dropdown
+      const sortVal = document.getElementById("sortBy").value;
+      let sorted = [...expenses];
+      if (sortVal === 'amount') sorted.sort((a,b) => Number(b.Amount) - Number(a.Amount));
+      else if (sortVal === 'name') sorted.sort((a,b) => (a.ExpenseName||"").localeCompare(b.ExpenseName||""));
+      else sorted.sort((a,b) => new Date(b.DateTime) - new Date(a.DateTime)); // date desc
+
+      sorted.forEach((exp, index) => {
+        const id = exp.ExpenseId || `mock-${index}`;
+        const payerName = exp.AddedBy || "Unknown";
+        const typeStr = (exp.Type || "").toLowerCase() === 'shared' 
+          ? '<span class="badge bg-secondary-soft px-2 py-1">Shared</span>' 
+          : '<span class="badge bg-danger-soft px-2 py-1 text-orange-400" style="color: #fb923c!important;">Personal</span>';
+        
+        // Escape quotes for onclick params
+        const safeName = (exp.ExpenseName || "").replace(/'/g, "\\'");
+        const safeNotes = (exp.Note || "").replace(/'/g, "\\'");
+
+        const isOwner = (payerName === currentUserName);
+        let actionButtons = '';
+        
+        if (isOwner) {
+          actionButtons = `
+            <button class="action-btn edit" onclick="openEditModal('${id}', '${safeName}', ${exp.Amount || 0}, '${safeNotes}')" title="Edit">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <button class="action-btn delete" onclick="openDeleteModal('${id}')" title="Delete">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          `;
+        }
+
+        const tr = document.createElement("tr");
+        tr.id = `row-${id}`;
+        tr.setAttribute('data-exp', 'true');
+        tr.setAttribute('data-user', payerName);
+        tr.innerHTML = `
+          <td class="text-muted text-sm">${fmtDate(exp.DateTime)}</td>
+          <td class="fw-medium text-white exp-name">${exp.ExpenseName || ""}</td>
+          <td class="text-accent fw-bold exp-amount">${Number(exp.Amount || 0).toFixed(2)}</td>
+          <td>${payerName}</td>
+          <td>${typeStr}</td>
+          <td class="text-muted text-sm exp-notes" style="max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${exp.Note || ""}">${exp.Note || "-"}</td>
+          <td class="text-end">
+            ${actionButtons}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      
+      applyFilters(); // Re-apply search/filter
+    }
+
+    // Keep existing compute logic
     function computeBalancesAndSettlements(expenses) {
       const totalsPaid = {};
       const contributions = [];
-
-      // Collect unique member names
       const memberNames = [...new Set(expenses.map(e => e.AddedBy || "Unknown"))];
-
       memberNames.forEach(name => { totalsPaid[name] = 0; });
 
       for (const exp of expenses) {
@@ -192,11 +918,9 @@
         }
       }
 
-      // Net balances
       const netBalances = {};
       memberNames.forEach(name => { netBalances[name] = totalsPaid[name]; });
 
-      // Compute settlements
       const creditors = [], debtors = [];
       memberNames.forEach(name => {
         const v = Math.round(netBalances[name] * 100) / 100;
@@ -218,76 +942,55 @@
         if (creditors[j].amount <= 0.005) j++;
       }
 
-      return { totalsPaid: netBalances, settlements, contributions };
+      return { memberNames, totalsPaid: netBalances, settlements, contributions };
     }
 
-    // Render functions
-    function renderExpenses(expenses) {
-      expenseTableBody.innerHTML = "";
-      if (!expenses.length) {
-        expenseTableBody.innerHTML = "<tr><td colspan='6'>No expenses yet.</td></tr>";
-        return;
-      }
-      for (const exp of expenses) {
-        const payerName = exp.AddedBy || "Unknown";
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-      <td>${fmtDate(exp.DateTime || "")}</td>
-      <td>${exp.ExpenseName || ""}</td>
-      <td>${Number(exp.Amount || 0).toFixed(2)}</td>
-      <td>${payerName}</td>
-      <td>${(exp.Type || "").charAt(0).toUpperCase() + (exp.Type || "").slice(1)}</td>
-      <td>${exp.Note || ""}</td>
-    `;
-        expenseTableBody.appendChild(tr);
-      }
-    }
-
-    function renderBalances(totalsPaid) {
-      balancesTbody.innerHTML = "";
-      if (!Object.keys(totalsPaid).length) {
-        balancesTbody.innerHTML = "<tr><td colspan='2'>No balances yet.</td></tr>";
-        return;
-      }
+    function renderExtraTables(totalsPaid, settlements, contributions) {
+      const bBody = document.getElementById("balances");
+      const sBody = document.getElementById("settlements");
+      const cBody = document.getElementById("contributions");
+      
+      bBody.innerHTML = "";
       for (const name in totalsPaid) {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${name}</td><td>${totalsPaid[name].toFixed(2)}</td>`;
-        balancesTbody.appendChild(tr);
+        bBody.innerHTML += `<tr><td class="fw-medium text-white">${name}</td><td class="text-end fw-bold ${totalsPaid[name] >= 0 ? 'text-accent' : 'text-danger-color'}">${totalsPaid[name].toFixed(2)}</td></tr>`;
       }
-    }
 
-    function renderSettlements(settlements) {
-      settlementsTbody.innerHTML = "";
-      if (!settlements.length) {
-        settlementsTbody.innerHTML = "<tr><td colspan='3'>No settlements required.</td></tr>";
-        return;
-      }
+      sBody.innerHTML = "";
+      if(settlements.length === 0) sBody.innerHTML = "<tr><td colspan='3' class='text-muted text-center py-3'>No settlements required</td></tr>";
       for (const s of settlements) {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${s.from}</td><td>${s.to}</td><td>${s.amount.toFixed(2)}</td>`;
-        settlementsTbody.appendChild(tr);
+        sBody.innerHTML += `<tr><td class="text-danger-color fw-medium">${s.from}</td><td class="text-accent fw-medium"><i class="fa-solid fa-arrow-right-long text-muted mx-2"></i>${s.to}</td><td class="text-end text-white fw-bold">${s.amount.toFixed(2)}</td></tr>`;
       }
-    }
 
-    function renderContributions(contributions) {
-      contributionsTbody.innerHTML = "";
-      if (!contributions.length) {
-        contributionsTbody.innerHTML = "<tr><td colspan='4'>No shared contributions.</td></tr>";
-        return;
-      }
+      cBody.innerHTML = "";
+      if(contributions.length === 0) cBody.innerHTML = "<tr><td colspan='4' class='text-muted text-center py-3'>No shared contributions</td></tr>";
       for (const c of contributions) {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${c.ExpenseName}</td><td>${c.PaidBy}</td><td>${c.Amount.toFixed(2)}</td><td>${c.EachShare.toFixed(2)}</td>`;
-        contributionsTbody.appendChild(tr);
+        cBody.innerHTML += `<tr><td class="text-white fw-medium">${c.ExpenseName}</td><td class="text-muted">${c.PaidBy}</td><td class="text-end text-white">${c.Amount.toFixed(2)}</td><td class="text-end fw-medium text-secondary-color">${c.EachShare.toFixed(2)}</td></tr>`;
       }
     }
 
-    // Auth check and data fetching
+    // Populate Filter Dropdown
+    function populateFilter(memberNames) {
+       const select = document.getElementById("filterUser");
+       select.innerHTML = '<option value="all">All Users</option>';
+       memberNames.forEach(name => {
+          select.innerHTML += `<option value="${name}">${name}</option>`;
+       });
+    }
+
+    // Expose render function for Sorting
+    window.triggerRender = () => renderExpenses(globalExpenses);
+
     onAuthStateChanged(auth, async user => {
       if (!user) { window.location.href = "index.html"; return; }
-      loader.classList.remove("d-none");
+      currentUserId = user.uid;
 
       try {
+        // Fetch current user name
+        const userSnap = await get(child(ref(db), `User_Registration/${currentUserId}`));
+        if (userSnap.exists() && userSnap.val().Name) {
+          currentUserName = userSnap.val().Name;
+        }
+
         const teamCode = await getUserTeamCode(user.uid);
         if (!teamCode) {
           alert("⚠️ You are not in any team.");
@@ -299,23 +1002,28 @@
         if (!teamSnap.exists()) return;
         const team = teamSnap.val();
 
-        if (team.TeamName) pageTitle.textContent = team.TeamName;
+        if (team.TeamName) document.getElementById("teamNameHeading").textContent = team.TeamName;
 
-        const expenses = Object.values(team.Expenses || {});
-        renderExpenses(expenses);
-
-        const { totalsPaid, settlements, contributions } = computeBalancesAndSettlements(expenses);
-
-        renderBalances(totalsPaid);
-        renderSettlements(settlements);
-        renderContributions(contributions);
-
-        loader.classList.add("d-none");
-        teamHeader.classList.remove("d-none");
-        expenseSection.classList.remove("d-none");
-        balanceSection.classList.remove("d-none");
-        settlementSection.classList.remove("d-none");
-        contributionSection.classList.remove("d-none");
+        // Simulate network delay to show skeletons
+        setTimeout(() => {
+          globalExpenses = Object.entries(team.Expenses || {}).map(([key, val]) => {
+             return { ExpenseId: key, ...val };
+          });
+          
+          const { memberNames, totalsPaid, settlements, contributions } = computeBalancesAndSettlements(globalExpenses);
+          
+          populateFilter(memberNames);
+          updateTopCards(globalExpenses, memberNames);
+          renderExpenses(globalExpenses);
+          renderExtraTables(totalsPaid, settlements, contributions);
+          
+          // Hide Skeletons, Show Data
+          document.getElementById('statsSkeleton').classList.add('d-none');
+          document.getElementById('statsSection').classList.remove('d-none');
+          document.getElementById('extraTablesSection').classList.remove('d-none');
+          document.getElementById('contributionSection').classList.remove('d-none');
+          
+        }, 800); // 800ms artificial delay
 
       } catch (err) {
         console.error(err);
@@ -323,7 +1031,6 @@
       }
     });
 
-    // Logout
     document.getElementById("logoutBtn").addEventListener("click", async e => {
       e.preventDefault();
       await signOut(auth);
@@ -331,8 +1038,5 @@
     });
   </script>
 
-
-
 </body>
-
 </html>

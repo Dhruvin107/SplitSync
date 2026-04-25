@@ -166,6 +166,11 @@
         const showLoader = () => loaderOverlay.style.display = "flex";
         const hideLoader = () => loaderOverlay.style.display = "none";
 
+        function getRequestedTeamCode() {
+          const params = new URLSearchParams(window.location.search);
+          return params.get("teamId");
+        }
+
         // Get user's team code
         async function getUserTeamCode(uid) {
             const snapshot = await get(child(ref(db), "User_Registration/" + uid));
@@ -176,6 +181,15 @@
                 if (team.Members && team.Members[uid]) return code;
             }
             return null;
+        }
+
+        async function resolveTeamCode(uid) {
+          const requestedTeamCode = getRequestedTeamCode();
+          if (requestedTeamCode) {
+            const requestedSnap = await get(ref(db, `Team_Details/${requestedTeamCode}`));
+            if (requestedSnap.exists()) return requestedTeamCode;
+          }
+          return await getUserTeamCode(uid);
         }
 
         // Delete all expenses of a member
@@ -194,7 +208,7 @@
         async function renderTeamInfo(uid) {
             showLoader();
             try {
-                const teamCode = await getUserTeamCode(uid);
+                const teamCode = await resolveTeamCode(uid);
                 if (!teamCode) {
                     alert("You are not in any team!");
                     window.location.href = "./user_create_team_page.html";

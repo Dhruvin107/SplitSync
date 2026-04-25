@@ -146,6 +146,18 @@
         </div>
       </div>
 
+      <!-- Your Teams -->
+      <!-- ADDED -->
+      <div class="glass-card rounded-2xl p-6 mb-8">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <h5 class="text-lg font-bold text-white">Your Teams</h5>
+            <p class="text-gray-400 text-sm mt-1">Quick access to your current team.</p>
+          </div>
+        </div>
+        <div id="teamsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
       <!-- Chart Section -->
       <div class="glass-card rounded-2xl p-6 md:p-8">
         <div class="flex items-center justify-between mb-6">
@@ -170,7 +182,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getDatabase, ref, get, child } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, get, child, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     // Firebase Config
     const firebaseConfig = {
@@ -195,8 +207,11 @@
     const totalExpensesEl = document.getElementById("total-expenses");
     const myExpensesEl = document.getElementById("my-expenses");
     const totalMembersEl = document.getElementById("total-members");
+    const teamsContainer = document.getElementById("teamsContainer");
     const ctx = document.getElementById('expenseChart').getContext('2d');
     const teamNameEl = document.querySelector("h3.fw-bold");
+    let loadedTeams = [];
+    let allUserTeams = [];
 
     // Loader helpers
     const showLoader = () => loaderOverlay && (loaderOverlay.style.display = "flex");
@@ -217,14 +232,103 @@
       return `rgb(${r},${g},${b})`;
     }
 
+    // ADDED
+    function renderTeamsSection(teams) {
+      if (!teamsContainer) return;
+      const teamList = Array.isArray(teams) ? teams : [];
+
+      teamsContainer.innerHTML = "";
+      console.log("Teams:", teamList);
+
+      if (teamList.length === 0) {
+        teamsContainer.innerHTML = `<p class="text-gray-500 col-span-full text-center py-8">No teams found</p>`;
+        return;
+      }
+
+      teamList.forEach(team => {
+        const memberCount = Object.keys(team.members || {}).length;
+        const description = team.description || team.teamDescription || `${memberCount} member${memberCount === 1 ? "" : "s"}`;
+        const card = document.createElement("div");
+        card.className = "glass-card rounded-2xl p-5 group hover:-translate-y-1 transition-transform duration-300 cursor-pointer flex flex-col h-full team-card relative overflow-hidden";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("data-team-id", team.id);
+        
+        card.innerHTML = `
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent text-xl group-hover:scale-110 transition-transform flex-shrink-0">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div class="flex-grow min-w-0">
+                <h5 class="text-lg font-bold text-white truncate mb-1">${team.name}</h5>
+                <p class="text-gray-400 text-sm truncate">${description}</p>
+              </div>
+            </div>
+            <div class="mt-auto flex items-center justify-between border-t border-gray-800/50 pt-4">
+              <div class="text-gray-400 text-sm font-medium">
+                <i class="fa-solid fa-user text-xs mr-1"></i> ${memberCount} member${memberCount === 1 ? "" : "s"}
+              </div>
+              <button type="button" class="px-4 py-1.5 bg-accent/20 text-accent hover:bg-accent hover:text-bg rounded-lg text-sm font-semibold transition-colors open-team-btn">
+                Open
+              </button>
+            </div>
+        `;
+
+        const teamCard = card;
+        const openTeam = async () => {
+          try {
+            const user = auth.currentUser;
+            if (user) {
+              const userRef = ref(db, `User_Registration/${user.uid}`);
+              await update(userRef, { TeamCode: team.id });
+            }
+          } catch (error) {
+            console.error("Error setting active team:", error);
+          } finally {
+            window.location.href = `./user_team_details.html?teamId=${encodeURIComponent(team.id)}`;
+          }
+        };
+        teamCard.onclick = openTeam;
+        card.querySelector(".open-team-btn").onclick = event => {
+          event.stopPropagation();
+          openTeam();
+        };
+        teamCard.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openTeam();
+          }
+        });
+
+        teamsContainer.appendChild(card);
+      });
+    }
+
     // Get user's team code
     async function getUserTeamCode(uid) {
-      const snapshot = await get(child(ref(db), "User_Registration/" + uid));
-      if (snapshot.exists() && snapshot.val().TeamCode) return snapshot.val().TeamCode;
+      // First, check if the user has an active TeamCode
+      const userSnap = await get(child(ref(db), "User_Registration/" + uid));
+      let activeTeamCode = null;
+      if (userSnap.exists() && userSnap.val().TeamCode) {
+        activeTeamCode = userSnap.val().TeamCode;
+      }
 
       const teamsSnap = await get(ref(db, "Team_Details"));
-      if (!teamsSnap.exists()) return null;
+      if (!teamsSnap.exists()) return activeTeamCode;
 
+      // Populate allUserTeams array for the UI
+      allUserTeams = Object.entries(teamsSnap.val())
+        .filter(([, team]) => !!(team.Members && team.Members[uid]))
+        .map(([code, team]) => ({
+          id: code,
+          name: team.TeamName || "Untitled Team",
+          description: team.Description || team.TeamDescription || "",
+          members: team.Members || {}
+        }));
+
+      if (activeTeamCode) return activeTeamCode;
+
+      // Fallback: Use the first team they are a member of
       for (const [code, team] of Object.entries(teamsSnap.val())) {
         if (team.Members && team.Members[uid]) return code;
       }
@@ -311,6 +415,15 @@
           const team = teamSnap.val();
           teamNameEl.textContent = team.TeamName || "Trip / Team Name";
         }
+
+          loadedTeams = allUserTeams.length ? allUserTeams : [{
+          id: teamCode,
+          name: teamSnap.exists() ? (teamSnap.val().TeamName || "Untitled Team") : "Untitled Team",
+          description: teamSnap.exists() ? (teamSnap.val().Description || teamSnap.val().TeamDescription || "") : "",
+          members: teamSnap.exists() ? (teamSnap.val().Members || {}) : {}
+        }];
+
+        renderTeamsSection(loadedTeams);
 
         // Render chart and metrics
         await renderExpenseChart(uid, teamCode);

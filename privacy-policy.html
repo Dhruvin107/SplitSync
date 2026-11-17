@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Policy - SplitSync</title>
+    <meta name="description" content="Official Privacy Policy for SplitSync. Learn how we collect, store, synchronize, and protect your account and shared expense data.">
+    <link rel="canonical" href="https://dhruvin107.github.io/SplitSync/privacy-policy/">
+    
+    <!-- Open Graph & Twitter Cards -->
+    <meta property="og:title" content="Privacy Policy - SplitSync">
+    <meta property="og:description" content="Official Privacy Policy for SplitSync expense manager. Accurate disclosures regarding Firebase, AdMob, and data protection.">
+    <meta property="og:url" content="https://dhruvin107.github.io/SplitSync/privacy-policy/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://dhruvin107.github.io/SplitSync/ASSETS/app_icon.png">
+    
+    <!-- Google Fonts & Tailwind -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              bg: '#0B0F14',
+              surface: '#121821',
+              card: '#151C26',
+              accent: '#00FF9F',
+              secondary: '#3B82F6',
+              danger: '#ef4444',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Global CSS & Icons -->
+    <link rel="stylesheet" href="./CSS/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="./ASSETS/app_icon.png">
+</head>
+
+<body class="bg-bg text-gray-200 antialiased min-h-screen flex flex-col selection:bg-accent selection:text-bg">
+
+    <!-- Navigation Bar -->
+    <header class="glass-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="./" class="flex items-center gap-3 group">
+                <img src="./ASSETS/app_icon.png" alt="SplitSync Logo" class="w-10 h-10 rounded-xl shadow-[0_0_15px_rgba(0,255,159,0.3)] group-hover:scale-105 transition-transform">
+                <span class="text-2xl font-bold tracking-tight text-white">Split<span class="text-accent">Sync</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="./#hero" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Home</a>
+                <a href="./#about" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">About</a>
+                <a href="./#features" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Features</a>
+                <a href="./privacy-policy/" class="text-sm font-medium text-accent border-b-2 border-accent pb-1">Privacy Policy</a>
+                <a href="./terms-and-conditions/" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Terms</a>
+                <a href="./delete-account/" class="text-sm font-medium text-red-400 hover:text-red-300 transition-colors">Delete Account</a>
+                <a href="./#contact" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="./#webapp" class="btn-outline text-sm py-2 px-4">
+                    <i class="fa-solid fa-arrow-right-to-bracket text-xs text-accent"></i> Web App
+                </a>
+                <a href="./SplitSync.apk" download="SplitSync.apk" class="btn-accent text-sm py-2 px-4 shadow-[0_0_15px_rgba(0,255,159,0.25)]">
+                    <i class="fa-brands fa-android text-base"></i> Get App
+                </a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden text-gray-300 hover:text-white p-2 text-xl focus:outline-none" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="md:hidden hidden bg-surface/95 border-b border-gray-800 px-6 py-6 space-y-4">
+            <a href="./#hero" class="block text-gray-300 hover:text-accent font-medium py-1">Home</a>
+            <a href="./#about" class="block text-gray-300 hover:text-accent font-medium py-1">About</a>
+            <a href="./#features" class="block text-gray-300 hover:text-accent font-medium py-1">Features</a>
+            <a href="./privacy-policy/" class="block text-accent font-semibold py-1">Privacy Policy</a>
+            <a href="./terms-and-conditions/" class="block text-gray-300 hover:text-accent font-medium py-1">Terms & Conditions</a>
+            <a href="./delete-account/" class="block text-red-400 font-medium py-1">Delete Account</a>
+            <a href="./#contact" class="block text-gray-300 hover:text-accent font-medium py-1">Contact Support</a>
+            <div class="pt-4 flex flex-col gap-3">
+                <a href="./#webapp" class="btn-outline w-full text-center py-2.5">Launch Web App</a>
+                <a href="./SplitSync.apk" download="SplitSync.apk" class="btn-accent w-full text-center py-2.5">
+                    <i class="fa-brands fa-android"></i> Download APK
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header Hero Section -->
+    <section class="relative py-16 sm:py-20 bg-surface/40 border-b border-gray-800/80 overflow-hidden">
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20 mb-4">
+                <i class="fa-solid fa-shield-halved"></i> Official Privacy Commitment
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+                Privacy <span class="gradient-text-accent">Policy</span>
+            </h1>
+            <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
+                Accurate, transparent disclosures regarding how SplitSync collects, uses, synchronizes, and safeguards your personal and group financial tracking data.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-gray-400">
+                <span><i class="fa-regular fa-calendar-check text-accent mr-1"></i> Effective Date: November 2026</span>
+                <span class="hidden sm:inline">•</span>
+                <span><i class="fa-solid fa-code-commit text-accent mr-1"></i> Version 1.0 (Android & Web)</span>
+                <span class="hidden sm:inline">•</span>
+                <span><i class="fa-solid fa-box text-accent mr-1"></i> App ID: <code>com.devdroid.splitsync</code></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="glass-card rounded-2xl p-6 sm:p-10 space-y-10 leading-relaxed text-gray-300">
+
+            <!-- Highlights Box -->
+            <div class="bg-surface/90 border-l-4 border-accent p-5 rounded-r-xl">
+                <h4 class="text-white font-semibold text-base mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-accent"></i> Key Privacy Principles
+                </h4>
+                <ul class="text-sm space-y-1.5 text-gray-300 list-disc list-inside">
+                    <li>We do <strong>not</strong> sell, rent, or monetize your personal or financial data.</li>
+                    <li>Passwords are securely salted, hashed, and managed exclusively by <strong>Google Firebase Authentication</strong>.</li>
+                    <li>Shared expense data is restricted exclusively to members of the specific group identified by your secret Team Code.</li>
+                    <li>You maintain total sovereignty over your data, including the right to permanently purge your account at any time via <a href="./delete-account/" class="text-accent underline hover:text-white">our Account Deletion portal</a>.</li>
+                </ul>
+            </div>
+
+            <!-- Table of Contents -->
+            <nav class="bg-surface/50 border border-gray-800 p-6 rounded-xl">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-accent mb-4">Contents</h3>
+                <ol class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-400 list-decimal list-inside">
+                    <li><a href="#section-1" class="hover:text-white transition-colors">Introduction & Application Scope</a></li>
+                    <li><a href="#section-2" class="hover:text-white transition-colors">Information We Collect</a></li>
+                    <li><a href="#section-3" class="hover:text-white transition-colors">Firebase Backend Infrastructure</a></li>
+                    <li><a href="#section-4" class="hover:text-white transition-colors">Expense & Group Data Architecture</a></li>
+                    <li><a href="#section-5" class="hover:text-white transition-colors">Advertising & Third-Party SDKs</a></li>
+                    <li><a href="#section-6" class="hover:text-white transition-colors">Device Permissions & Justification</a></li>
+                    <li><a href="#section-7" class="hover:text-white transition-colors">Data Storage, Encryption & Security</a></li>
+                    <li><a href="#section-8" class="hover:text-white transition-colors">Data Sharing & Disclosure</a></li>
+                    <li><a href="#section-9" class="hover:text-white transition-colors">Data Retention Timeline</a></li>
+                    <li><a href="#section-10" class="hover:text-white transition-colors">Account & Data Deletion Rights</a></li>
+                    <li><a href="#section-11" class="hover:text-white transition-colors">Children's Privacy Protection</a></li>
+                    <li><a href="#section-12" class="hover:text-white transition-colors">Contact Information & Support</a></li>
+                </ol>
+            </nav>
+
+            <!-- Section 1 -->
+            <section id="section-1" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">01.</span> Introduction & Application Scope
+                </h2>
+                <p class="mb-3">
+                    SplitSync ("we", "us", or "our"), authored and maintained by developer <strong>Dhruvin Kapadiya</strong>, provides a group expense splitting and debt calculation utility across our native Android mobile application (Package Name: <code>com.devdroid.splitsync</code>) and our responsive web application hosted at <code>https://dhruvin107.github.io/SplitSync/</code>.
+                </p>
+                <p>
+                    This Privacy Policy explains how we collect, process, synchronize, and protect information when you create an account, establish or join a team, log shared bills, and calculate settlements. By accessing or using SplitSync, you consent to the practices described in this document.
+                </p>
+            </section>
+
+            <!-- Section 2 -->
+            <section id="section-2" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">02.</span> Information We Collect
+                </h2>
+                <p class="mb-4">
+                    In order to deliver accurate group balance accounting, SplitSync collects the following categories of information:
+                </p>
+                <div class="space-y-4">
+                    <div class="bg-surface/60 border border-gray-800 p-4 rounded-xl">
+                        <h4 class="text-white font-semibold text-sm mb-1"><i class="fa-solid fa-user-tag text-accent mr-1"></i> A. User Registration & Profile Information</h4>
+                        <p class="text-sm text-gray-300 mb-2">When you create an account in SplitSync, we collect:</p>
+                        <ul class="text-xs text-gray-400 space-y-1 list-disc list-inside">
+                            <li><strong>Full Name:</strong> Used to identify you to other group members in expense lists and balance cards.</li>
+                            <li><strong>Email Address:</strong> Used as your unique account credential for authentication, password recovery, and communication.</li>
+                            <li><strong>Phone Number (10 digits):</strong> Collected to assist group members in identifying each other and facilitating optional direct SMS expense reminders.</li>
+                            <li><strong>Authentication Password:</strong> Securely submitted directly to Firebase Authentication over TLS; we never store or have access to your plain-text password.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-surface/60 border border-gray-800 p-4 rounded-xl">
+                        <h4 class="text-white font-semibold text-sm mb-1"><i class="fa-solid fa-receipt text-accent mr-1"></i> B. Group & Shared Expense Records</h4>
+                        <p class="text-sm text-gray-300 mb-2">When creating groups and logging expenses, our system processes:</p>
+                        <ul class="text-xs text-gray-400 space-y-1 list-disc list-inside">
+                            <li><strong>Team Metadata:</strong> Team Name, Description, Creator User ID, and a randomly generated unique 6-character Team Code.</li>
+                            <li><strong>Expense Details:</strong> Expense Title (e.g., "Dinner", "Cab Fare"), Numerical Amount, Date and Timestamp, Category/Type, Optional Notes.</li>
+                            <li><strong>Payer & Participant Identifiers:</strong> The unique User ID of the member who paid, and the subset of member User IDs included in the split.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-surface/60 border border-gray-800 p-4 rounded-xl">
+                        <h4 class="text-white font-semibold text-sm mb-1"><i class="fa-solid fa-laptop-code text-accent mr-1"></i> C. Device & Diagnostics Data</h4>
+                        <p class="text-xs text-gray-400">
+                            Our third-party infrastructure providers (Google Firebase and Google AdMob) automatically log standard diagnostic parameters, including your device model, Android OS version, IP address, coarse geographic location (country/city level), and app crash telemetry.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section id="section-3" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">03.</span> Firebase Backend Infrastructure
+                </h2>
+                <p class="mb-3">
+                    SplitSync is engineered on top of <strong>Google Firebase</strong> (a cloud backend platform provided by Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA). Specifically:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                    <div class="bg-surface border border-gray-800 p-4 rounded-xl">
+                        <h4 class="text-white font-semibold text-sm flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-key text-accent"></i> Firebase Authentication
+                        </h4>
+                        <p class="text-xs text-gray-400">
+                            Manages user identity, session tokens, and password verification with industry-grade cryptographic salting and hashing. Ensures that only verified account holders can read or modify data.
+                        </p>
+                    </div>
+                    <div class="bg-surface border border-gray-800 p-4 rounded-xl">
+                        <h4 class="text-white font-semibold text-sm flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-database text-accent"></i> Firebase Realtime Database
+                        </h4>
+                        <p class="text-xs text-gray-400">
+                            SplitSync utilizes a dedicated NoSQL database instance (<code>splitsync-e5675-default-rtdb.firebaseio.com</code>) providing real-time data synchronization across Android devices and web clients via secure WebSockets and TLS.
+                        </p>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400">
+                    Data stored in Google Firebase is hosted within certified Google Cloud Platform facilities that comply with ISO/IEC 27001, SOC 1/2/3, and GDPR standards. For more information, please review the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" class="text-accent underline hover:text-white">Google Firebase Privacy & Security Commitments</a>.
+                </p>
+            </section>
+
+            <!-- Section 4 -->
+            <section id="section-4" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">04.</span> Expense & Group Data Architecture
+                </h2>
+                <p class="mb-3">
+                    To maintain strict technical accuracy with our open database schema, data in SplitSync is partitioned into two primary structural hierarchies:
+                </p>
+                <ol class="space-y-3 text-sm">
+                    <li class="bg-surface/50 p-3 rounded-lg border border-gray-800/80">
+                        <strong class="text-white"><code>User_Registration/{uid}</code>:</strong> Stores the member's profile record, consisting of <code>Name</code>, <code>Email</code>, <code>PhoneNumber</code>, and an active reference pointer <code>TeamCode</code>.
+                    </li>
+                    <li class="bg-surface/50 p-3 rounded-lg border border-gray-800/80">
+                        <strong class="text-white"><code>Team_Details/{teamCode}</code>:</strong> Contains group configuration including <code>TeamName</code>, <code>TeamDesc</code>, <code>CreatorUid</code>, the member map <code>Members/{uid}</code>, and the nested expense ledger <code>Expenses/{expenseId}</code>.
+                    </li>
+                </ol>
+                <p class="text-xs text-gray-400 mt-3">
+                    Each expense record encapsulates the transaction amount, creator UID, date, and individual participant keys. This enables SplitSync to calculate who owes whom without accessing bank accounts, credit cards, or external payment gateways.
+                </p>
+            </section>
+
+            <!-- Section 5 -->
+            <section id="section-5" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">05.</span> Advertising & Third-Party SDK Disclosures
+                </h2>
+                <p class="mb-3">
+                    To maintain SplitSync as a 100% free tool for consumers, the Android mobile application integrates <strong>Google Mobile Ads (AdMob)</strong> and the <strong>Google User Messaging Platform (UMP)</strong>:
+                </p>
+                <div class="bg-surface/70 border border-gray-800 p-5 rounded-xl space-y-3">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-rectangle-ad text-secondary text-lg mt-1"></i>
+                        <div>
+                            <h4 class="text-white font-semibold text-sm">Google AdMob (App ID: <code>ca-app-pub-5760680404435260~3818687356</code>)</h4>
+                            <p class="text-xs text-gray-400 mt-1">
+                                SplitSync displays interstitial, rewarded interstitial, native advanced, and app open advertisements provided by Google AdMob. AdMob may collect and process pseudonymous identifiers (such as the Google Advertising ID / GAID), device parameters, and general usage statistics to serve contextual or personalized advertisements.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-clipboard-check text-accent text-lg mt-1"></i>
+                        <div>
+                            <h4 class="text-white font-semibold text-sm">Google User Messaging Platform (UMP SDK)</h4>
+                            <p class="text-xs text-gray-400 mt-1">
+                                For users located in the European Economic Area (EEA), the United Kingdom, or Switzerland, SplitSync incorporates the Google UMP SDK (v3.1.0) to present a compliant consent management dialog that enables users to choose between personalized ads, non-personalized ads, or vendor preferences in accordance with the GDPR and ePrivacy Directive.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400 mt-3">
+                    You can inspect how Google manages ad data and adjust your personal ad personalization preferences at any time by visiting <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-accent underline hover:text-white">Google Advertising Policies</a> and <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-accent underline hover:text-white">Google Ads Settings</a>.
+                </p>
+            </section>
+
+            <!-- Section 6 -->
+            <section id="section-6" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">06.</span> Device Permissions & Technical Justifications
+                </h2>
+                <p class="mb-4">
+                    The Android application requests only permissions essential to its core functions:
+                </p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border border-gray-800 rounded-lg overflow-hidden">
+                        <thead class="bg-surface text-gray-300 uppercase font-semibold">
+                            <tr>
+                                <th class="p-3 border-b border-gray-800">Android Permission</th>
+                                <th class="p-3 border-b border-gray-800">Classification</th>
+                                <th class="p-3 border-b border-gray-800">Functional Necessity</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800/80 text-gray-400">
+                            <tr>
+                                <td class="p-3 font-mono text-accent">android.permission.INTERNET</td>
+                                <td class="p-3">Normal</td>
+                                <td class="p-3">Required to connect with Firebase Authentication, Realtime Database, and load AdMob advertisements.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-mono text-accent">android.permission.POST_NOTIFICATIONS</td>
+                                <td class="p-3">Runtime (API 33+)</td>
+                                <td class="p-3">Enables delivery of important alerts regarding new group expenses, balance updates, and settlement requests. Can be disabled at any time in Android system settings.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-mono text-accent">android.permission.SEND_SMS</td>
+                                <td class="p-3">Dangerous / Explicit</td>
+                                <td class="p-3">Allows users to send direct SMS invitations, group codes, and balance breakdown summaries to fellow participants. Used exclusively upon explicit user confirmation.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 7 -->
+            <section id="section-7" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">07.</span> Data Storage, Encryption & Security
+                </h2>
+                <p class="mb-3">
+                    We employ robust administrative, technical, and physical safeguards to defend your data:
+                </p>
+                <ul class="space-y-2 text-sm text-gray-300 list-disc list-inside">
+                    <li><strong>Encryption in Transit:</strong> All communications between the SplitSync mobile application, web dashboard, and Firebase cloud servers are strictly encrypted using Transport Layer Security (TLS 1.2 / TLS 1.3) protocols.</li>
+                    <li><strong>Encryption at Rest:</strong> Database records and authentication credentials stored on Google Cloud infrastructure are encrypted at rest with AES-256 standards.</li>
+                    <li><strong>Database Rule Protection:</strong> Access to user profiles and group expenses is governed by Firebase Realtime Database Security Rules verifying caller authorization tokens.</li>
+                    <li><strong>No Plaintext Secrets:</strong> SplitSync frontend code does not store or expose Firebase Admin private keys or server credentials.</li>
+                </ul>
+            </section>
+
+            <!-- Section 8 -->
+            <section id="section-8" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">08.</span> Data Sharing & Disclosure
+                </h2>
+                <p class="mb-3">
+                    We do not sell, rent, monetize, or trade your personal information. Data disclosure occurs strictly within these boundaries:
+                </p>
+                <div class="space-y-2 text-sm text-gray-300">
+                    <p>• <strong>Fellow Group Members:</strong> When you join a team using a Team Code, your name, email, phone number, and expenses added by you are visible to all other members of that team to allow shared bill verification.</p>
+                    <p>• <strong>Service Providers:</strong> We share data with Google LLC (Firebase and AdMob) solely to operate backend infrastructure, store records, and display advertisements.</p>
+                    <p>• <strong>Legal Compulsion:</strong> We may disclose information only if required by a valid court order, regulatory mandate, or applicable law to protect life, safety, or legal rights.</p>
+                </div>
+            </section>
+
+            <!-- Section 9 -->
+            <section id="section-9" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">09.</span> Data Retention Timeline
+                </h2>
+                <p class="mb-3 text-sm">
+                    Personal registration data and group expense records are retained as long as you maintain an active SplitSync account. If you leave a group or delete an expense, the corresponding database reference is removed.
+                </p>
+                <p class="text-sm">
+                    When you delete your account, your personal profile and Firebase Authentication account are permanently purged. To preserve the mathematical validity of balances for remaining active members of a group, historical group transactions remain intact in an anonymized format where individual user references are disassociated.
+                </p>
+            </section>
+
+            <!-- Section 10 -->
+            <section id="section-10" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">10.</span> Account & Data Deletion Rights
+                </h2>
+                <p class="mb-4 text-sm">
+                    In compliance with Google Play's Account Deletion Requirement, the General Data Protection Regulation (GDPR), and the California Consumer Privacy Act (CCPA), you have the absolute right to request the permanent deletion of your account and all associated personal data.
+                </p>
+                
+                <div class="bg-surface/80 border border-gray-800 p-6 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h4 class="text-white font-semibold text-base mb-1">Delete Your Account Online</h4>
+                        <p class="text-xs text-gray-400 max-w-lg">
+                            Access our official web-based account deletion portal. You can delete your account instantly by verifying your password, or submit an administrative deletion ticket.
+                        </p>
+                    </div>
+                    <a href="./delete-account/" class="btn-accent text-sm py-2 px-5 whitespace-nowrap bg-red-500 hover:bg-red-600 text-white shadow-[0_0_15px_rgba(239,68,68,0.3)]">
+                        <i class="fa-solid fa-trash-can"></i> Deletion Portal
+                    </a>
+                </div>
+
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-gray-400">
+                    <div class="bg-surface/40 p-4 rounded-lg border border-gray-800">
+                        <strong class="text-white block mb-1">Immediate Self-Service Deletion:</strong>
+                        Entering your registered email and password executes an instant purge of your authentication account and profile within seconds.
+                    </div>
+                    <div class="bg-surface/40 p-4 rounded-lg border border-gray-800">
+                        <strong class="text-white block mb-1">Administrative Request:</strong>
+                        Users submitting requests without passwords receive a unique tracking ticket ID; requests are verified and processed within 48 to 72 business hours.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 11 -->
+            <section id="section-11" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">11.</span> Children's Privacy Protection
+                </h2>
+                <p class="text-sm">
+                    SplitSync is not targeted at or intended for use by children under the age of 13 (or under 16 in the European Union). We do not knowingly collect personal information from minors. If you believe that a minor has provided us with personal information without parental consent, please contact us immediately, and we will delete the corresponding record promptly.
+                </p>
+            </section>
+
+            <!-- Section 12 -->
+            <section id="section-12" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">12.</span> Contact Information & Grievance Redressal
+                </h2>
+                <p class="text-sm mb-4">
+                    For any privacy questions, data access requests, inquiries regarding third-party SDKs, or concerns regarding your personal data, please contact the developer directly:
+                </p>
+                <div class="bg-surface border border-gray-800 p-5 rounded-xl space-y-2 text-sm">
+                    <p class="text-white font-semibold">SplitSync Support & Grievance Contact</p>
+                    <p class="text-gray-300"><i class="fa-solid fa-user-tie text-accent w-5"></i> <strong>Developer:</strong> Dhruvin Kapadiya</p>
+                    <p class="text-gray-300"><i class="fa-solid fa-envelope text-accent w-5"></i> <strong>Email:</strong> <a href="mailto:dhruvinkapadiya218@gmail.com" class="text-accent hover:underline">dhruvinkapadiya218@gmail.com</a></p>
+                    <p class="text-gray-300"><i class="fa-solid fa-globe text-accent w-5"></i> <strong>Website:</strong> <a href="https://dhruvin107.github.io/SplitSync/" class="text-accent hover:underline">https://dhruvin107.github.io/SplitSync/</a></p>
+                    <p class="text-gray-300"><i class="fa-brands fa-github text-accent w-5"></i> <strong>GitHub:</strong> <a href="https://github.com/Dhruvin107/SplitSync" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">github.com/Dhruvin107/SplitSync</a></p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="bg-surface/80 border-t border-gray-800 mt-20 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img src="./ASSETS/app_icon.png" alt="SplitSync" class="w-8 h-8 rounded-lg">
+                        <span class="text-xl font-bold text-white">Split<span class="text-accent">Sync</span></span>
+                    </div>
+                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                        The smart group expense manager. Split bills, track shared spending, and settle debts with real-time sync across Android and Web.
+                    </p>
+                    <div class="flex items-center gap-3 text-gray-400 text-sm">
+                        <a href="https://github.com/Dhruvin107/SplitSync" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-card border border-gray-700 flex items-center justify-center hover:text-accent hover:border-accent transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="mailto:dhruvinkapadiya218@gmail.com" class="w-8 h-8 rounded-lg bg-card border border-gray-700 flex items-center justify-center hover:text-accent hover:border-accent transition-colors">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="./#hero" class="hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="./#about" class="hover:text-accent transition-colors">About SplitSync</a></li>
+                        <li><a href="./#how-it-works" class="hover:text-accent transition-colors">How It Works</a></li>
+                        <li><a href="./#features" class="hover:text-accent transition-colors">Key Features</a></li>
+                        <li><a href="./#faq" class="hover:text-accent transition-colors">Frequently Asked Questions</a></li>
+                        <li><a href="./#contact" class="hover:text-accent transition-colors">Contact Developer</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Applications -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Products & Access</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="./#webapp" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-solid fa-cloud text-xs"></i> Web Dashboard</a></li>
+                        <li><a href="./SplitSync.apk" download="SplitSync.apk" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-brands fa-android text-xs"></i> Android APK (v1.0)</a></li>
+                        <li><a href="./user_home_page.html" class="hover:text-accent transition-colors">User Home Portal</a></li>
+                        <li><a href="./add_expense_page.html" class="hover:text-accent transition-colors">Add Expense Page</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Legal -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Legal & Compliance</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="./privacy-policy/" class="text-accent font-medium">Privacy Policy</a></li>
+                        <li><a href="./terms-and-conditions/" class="hover:text-accent transition-colors">Terms & Conditions</a></li>
+                        <li><a href="./delete-account/" class="hover:text-red-400 transition-colors">Delete Account & Data</a></li>
+                        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Google AdMob Policies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 SplitSync. Designed & Developed by <span class="text-gray-300">Dhruvin Kapadiya</span>. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="./privacy-policy/" class="hover:text-gray-400">Privacy</a>
+                    <a href="./terms-and-conditions/" class="hover:text-gray-400">Terms</a>
+                    <a href="./delete-account/" class="hover:text-gray-400">Account Deletion</a>
+                    <a href="./sitemap.xml" class="hover:text-gray-400">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Drawer Script -->
+    <script>
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+    </script>
+</body>
+
+</html>

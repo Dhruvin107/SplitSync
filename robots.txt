@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhruvin107.github.io/SplitSync/sitemap.xml

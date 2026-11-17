@@ -81,12 +81,15 @@ window.showConfirmModal = function(message) {
   });
 };
 
-// Global Floating Quick Action Button
+// Global Floating Quick Action Button (only on internal dashboard pages)
 window.addEventListener('DOMContentLoaded', () => {
-  const isAuthPage = !!document.getElementById('loginForm') || window.location.pathname.endsWith('index.html') || window.location.pathname === '/';
-  const isAddExpensePage = window.location.pathname.includes('add_expense_page.html');
+  const p = window.location.pathname.toLowerCase();
+  const isInternalUserPage = p.includes('user_home_page') || 
+                             p.includes('user_team_details') || 
+                             p.includes('user_expense_list') || 
+                             p.includes('user_create_team');
   
-  if (!isAuthPage && !isAddExpensePage) {
+  if (isInternalUserPage) {
     const fab = document.createElement('a');
     fab.href = './add_expense_page.html';
     fab.className = 'fixed bottom-6 right-6 w-14 h-14 bg-[#00FF9F] text-[#0B0F14] rounded-full flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(0,255,159,0.4)] hover:scale-110 transition-transform duration-300 z-50 group';

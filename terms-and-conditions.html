@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terms & Conditions - SplitSync</title>
+    <meta name="description" content="Official Terms & Conditions for SplitSync. Read the rules, participant responsibilities, and legal disclaimers governing the SplitSync app and web portal.">
+    <link rel="canonical" href="https://dhruvin107.github.io/SplitSync/terms-and-conditions/">
+    
+    <!-- Open Graph & Twitter Cards -->
+    <meta property="og:title" content="Terms & Conditions - SplitSync">
+    <meta property="og:description" content="Official Terms & Conditions for SplitSync. Detailed disclosures regarding group expense calculation, participant payment obligations, and service usage.">
+    <meta property="og:url" content="https://dhruvin107.github.io/SplitSync/terms-and-conditions/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://dhruvin107.github.io/SplitSync/ASSETS/app_icon.png">
+    
+    <!-- Google Fonts & Tailwind -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              bg: '#0B0F14',
+              surface: '#121821',
+              card: '#151C26',
+              accent: '#00FF9F',
+              secondary: '#3B82F6',
+              danger: '#ef4444',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Global CSS & Icons -->
+    <link rel="stylesheet" href="./CSS/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="./ASSETS/app_icon.png">
+</head>
+
+<body class="bg-bg text-gray-200 antialiased min-h-screen flex flex-col selection:bg-accent selection:text-bg">
+
+    <!-- Navigation Bar -->
+    <header class="glass-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="./" class="flex items-center gap-3 group">
+                <img src="./ASSETS/app_icon.png" alt="SplitSync Logo" class="w-10 h-10 rounded-xl shadow-[0_0_15px_rgba(0,255,159,0.3)] group-hover:scale-105 transition-transform">
+                <span class="text-2xl font-bold tracking-tight text-white">Split<span class="text-accent">Sync</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="./#hero" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Home</a>
+                <a href="./#about" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">About</a>
+                <a href="./#features" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Features</a>
+                <a href="./privacy-policy/" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Privacy Policy</a>
+                <a href="./terms-and-conditions/" class="text-sm font-medium text-accent border-b-2 border-accent pb-1">Terms</a>
+                <a href="./delete-account/" class="text-sm font-medium text-red-400 hover:text-red-300 transition-colors">Delete Account</a>
+                <a href="./#contact" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="./#webapp" class="btn-outline text-sm py-2 px-4">
+                    <i class="fa-solid fa-arrow-right-to-bracket text-xs text-accent"></i> Web App
+                </a>
+                <a href="./SplitSync.apk" download="SplitSync.apk" class="btn-accent text-sm py-2 px-4 shadow-[0_0_15px_rgba(0,255,159,0.25)]">
+                    <i class="fa-brands fa-android text-base"></i> Get App
+                </a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden text-gray-300 hover:text-white p-2 text-xl focus:outline-none" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="md:hidden hidden bg-surface/95 border-b border-gray-800 px-6 py-6 space-y-4">
+            <a href="./#hero" class="block text-gray-300 hover:text-accent font-medium py-1">Home</a>
+            <a href="./#about" class="block text-gray-300 hover:text-accent font-medium py-1">About</a>
+            <a href="./#features" class="block text-gray-300 hover:text-accent font-medium py-1">Features</a>
+            <a href="./privacy-policy/" class="block text-gray-300 hover:text-accent font-medium py-1">Privacy Policy</a>
+            <a href="./terms-and-conditions/" class="block text-accent font-semibold py-1">Terms & Conditions</a>
+            <a href="./delete-account/" class="block text-red-400 font-medium py-1">Delete Account</a>
+            <a href="./#contact" class="block text-gray-300 hover:text-accent font-medium py-1">Contact Support</a>
+            <div class="pt-4 flex flex-col gap-3">
+                <a href="./#webapp" class="btn-outline w-full text-center py-2.5">Launch Web App</a>
+                <a href="./SplitSync.apk" download="SplitSync.apk" class="btn-accent w-full text-center py-2.5">
+                    <i class="fa-brands fa-android"></i> Download APK
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header Hero Section -->
+    <section class="relative py-16 sm:py-20 bg-surface/40 border-b border-gray-800/80 overflow-hidden">
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-secondary/10 text-secondary border border-secondary/20 mb-4">
+                <i class="fa-solid fa-scale-balanced"></i> User Agreement
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+                Terms & <span class="gradient-text-accent">Conditions</span>
+            </h1>
+            <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
+                Please review these Terms carefully before using SplitSync on Android or Web. By using our service, you agree to these legal obligations.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-gray-400">
+                <span><i class="fa-regular fa-clock text-accent mr-1"></i> Effective Date: November 2026</span>
+                <span class="hidden sm:inline">•</span>
+                <span><i class="fa-solid fa-code-commit text-accent mr-1"></i> Version 1.0</span>
+                <span class="hidden sm:inline">•</span>
+                <span><i class="fa-solid fa-building text-accent mr-1"></i> Developer: Dhruvin Kapadiya</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="glass-card rounded-2xl p-6 sm:p-10 space-y-10 leading-relaxed text-gray-300">
+
+            <!-- Crucial Legal Disclaimer Alert -->
+            <div class="bg-surface/90 border-l-4 border-secondary p-5 rounded-r-xl">
+                <h4 class="text-white font-semibold text-base mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-secondary"></i> Important Financial Notice
+                </h4>
+                <p class="text-sm text-gray-300 leading-relaxed">
+                    SplitSync is an <strong>expense recording, debt calculation, and group accounting tool</strong>. SplitSync is <strong>NOT</strong> a bank, licensed payment service provider, money transmitter, or escrow repository. SplitSync does not hold, process, transfer, or settle actual funds. All real-world settlements and monetary transfers are strictly the personal peer-to-peer responsibility of the participating members.
+                </p>
+            </div>
+
+            <!-- Table of Contents -->
+            <nav class="bg-surface/50 border border-gray-800 p-6 rounded-xl">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-accent mb-4">Table of Contents</h3>
+                <ol class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-400 list-decimal list-inside">
+                    <li><a href="#section-1" class="hover:text-white transition-colors">Acceptance of Terms</a></li>
+                    <li><a href="#section-2" class="hover:text-white transition-colors">Account Registration & Security</a></li>
+                    <li><a href="#section-3" class="hover:text-white transition-colors">Group Creation & Team Codes</a></li>
+                    <li><a href="#section-4" class="hover:text-white transition-colors">Expense Recording & Splitting Logic</a></li>
+                    <li><a href="#section-5" class="hover:text-white transition-colors">Individual Participant Selection</a></li>
+                    <li><a href="#section-6" class="hover:text-white transition-colors">Member Payment Responsibility</a></li>
+                    <li><a href="#section-7" class="hover:text-white transition-colors">Prohibited Activities & Conduct</a></li>
+                    <li><a href="#section-8" class="hover:text-white transition-colors">Intellectual Property Rights</a></li>
+                    <li><a href="#section-9" class="hover:text-white transition-colors">Third-Party Advertisements (AdMob)</a></li>
+                    <li><a href="#section-10" class="hover:text-white transition-colors">Account Termination & Suspension</a></li>
+                    <li><a href="#section-11" class="hover:text-white transition-colors">Service Availability & Maintenance</a></li>
+                    <li><a href="#section-12" class="hover:text-white transition-colors">Disclaimer of Warranties</a></li>
+                    <li><a href="#section-13" class="hover:text-white transition-colors">Limitation of Liability</a></li>
+                    <li><a href="#section-14" class="hover:text-white transition-colors">Modifications to These Terms</a></li>
+                    <li><a href="#section-15" class="hover:text-white transition-colors">Governing Law & Contact Info</a></li>
+                </ol>
+            </nav>
+
+            <!-- Section 1 -->
+            <section id="section-1" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">01.</span> Acceptance of Terms
+                </h2>
+                <p class="mb-3">
+                    These Terms and Conditions ("Terms") constitute a legally binding agreement between you ("User", "you", or "your") and developer <strong>Dhruvin Kapadiya</strong> ("we", "us", or "our") concerning your access to and use of the SplitSync Android application (Package: <code>com.devdroid.splitsync</code>) and web portal located at <code>https://dhruvin107.github.io/SplitSync/</code>.
+                </p>
+                <p>
+                    By downloading, installing, registering an account, or browsing the SplitSync website, you acknowledge that you have read, understood, and agreed to be bound by these Terms and our <a href="./privacy-policy/" class="text-accent underline hover:text-white">Privacy Policy</a>. If you do not agree to all terms, you must discontinue using SplitSync immediately.
+                </p>
+            </section>
+
+            <!-- Section 2 -->
+            <section id="section-2" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">02.</span> Account Registration & Responsibilities
+                </h2>
+                <div class="space-y-3 text-sm">
+                    <p>
+                        To use SplitSync, you must register an account by providing an authentic Full Name, a valid Email Address, and an active 10-digit Phone Number. You agree that:
+                    </p>
+                    <ul class="space-y-1.5 list-disc list-inside text-gray-300">
+                        <li>You will provide accurate, current, and complete registration information.</li>
+                        <li>You are solely responsible for maintaining the confidentiality of your login credentials and password managed through Firebase Authentication.</li>
+                        <li>You accept full responsibility for all activities that occur under your account.</li>
+                        <li>You will notify us immediately at <a href="mailto:dhruvinkapadiya218@gmail.com" class="text-accent underline">dhruvinkapadiya218@gmail.com</a> if you suspect any unauthorized access to or breach of your account.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section id="section-3" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">03.</span> Group Creation & Participation
+                </h2>
+                <p class="mb-3 text-sm">
+                    SplitSync allows registered users to create "Teams" or "Groups" (such as trips, apartment flatmates, dining clubs, or shared events). Each group generates a unique 6-character Team Code:
+                </p>
+                <div class="space-y-2 text-sm text-gray-300">
+                    <p>• <strong>Team Codes:</strong> Anyone in possession of a valid Team Code can join that group and view all members, expense entries, notes, and calculated balances.</p>
+                    <p>• <strong>Admin & Creator Rights:</strong> The creator of a group holds administrative authority to manage group metadata, remove members, or delete the group.</p>
+                    <p>• <strong>Confidentiality of Codes:</strong> Group members are responsible for safeguarding their Team Code. Do not share your Team Code publicly unless you intend for unauthorized third parties to inspect your group's expense ledger.</p>
+                </div>
+            </section>
+
+            <!-- Section 4 -->
+            <section id="section-4" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">04.</span> Expense Recording & Splitting Logic
+                </h2>
+                <p class="mb-3 text-sm">
+                    Users can log expenses by designating the payer, monetary amount, date, expense description, and split configuration. You agree that:
+                </p>
+                <ul class="space-y-2 text-sm text-gray-300 list-disc list-inside">
+                    <li>You will only enter legitimate, honest expense figures agreed upon by your group.</li>
+                    <li>SplitSync performs automated mathematical calculations using net-debt graph minimization algorithms to reduce settlement friction.</li>
+                    <li>While SplitSync strives for mathematical precision, users are encouraged to verify that entered figures correspond to real-world receipts before executing actual settlements.</li>
+                </ul>
+            </section>
+
+            <!-- Section 5 -->
+            <section id="section-5" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">05.</span> Individual Participant Selection
+                </h2>
+                <p class="text-sm leading-relaxed">
+                    SplitSync provides individual participant selection allowing group members to be selectively included or excluded from specific transactions (for example, excluding non-drinkers from bar bills or vegetarian members from meat orders). By utilizing this feature, you agree that it is the responsibility of the member entering the expense to accurately select participating members. SplitSync bears no liability for disputes arising from erroneous participant inclusion or exclusion.
+                </p>
+            </section>
+
+            <!-- Section 6 -->
+            <section id="section-6" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">06.</span> Payment Responsibility Between Group Members
+                </h2>
+                <div class="bg-surface/80 border border-gray-800 p-5 rounded-xl space-y-3 text-sm">
+                    <p class="text-white font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-handshake text-accent"></i> Strict Non-Financial Intermediary Disclaimer
+                    </p>
+                    <p>
+                        1. <strong>Direct Peer-to-Peer Settlements:</strong> All physical money transfers, UPI transfers, bank wires, cash payments, or third-party digital wallet transactions take place completely outside of SplitSync.
+                    </p>
+                    <p>
+                        2. <strong>No Debt Enforcement or Recovery:</strong> SplitSync does not guarantee that any group member will pay their calculated share. SplitSync does not offer debt collection, credit reporting, or dispute arbitration services.
+                    </p>
+                    <p>
+                        3. <strong>Release of Liability:</strong> You expressly release SplitSync, its developer, and its affiliates from any liability, claim, or loss resulting from a failure or refusal of any group member to pay money owed.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 7 -->
+            <section id="section-7" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">07.</span> Prohibited Activities & Conduct
+                </h2>
+                <p class="mb-3 text-sm">You agree that you will NOT use SplitSync to:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-300">
+                    <div class="bg-surface/50 p-3 rounded-lg border border-gray-800">
+                        <strong class="text-red-400 block mb-1">Illegal or Fraudulent Exploits:</strong> Record fabricated or extortionate expense ledgers to harass other users.
+                    </div>
+                    <div class="bg-surface/50 p-3 rounded-lg border border-gray-800">
+                        <strong class="text-red-400 block mb-1">System Security Breaches:</strong> Probe, scan, reverse-engineer, decompile, or attempt to bypass Firebase security rules or APIs.
+                    </div>
+                    <div class="bg-surface/50 p-3 rounded-lg border border-gray-800">
+                        <strong class="text-red-400 block mb-1">Malicious Scripts:</strong> Inject malicious scripts, SQL/NoSQL injections, spam bots, or automated crawlers.
+                    </div>
+                    <div class="bg-surface/50 p-3 rounded-lg border border-gray-800">
+                        <strong class="text-red-400 block mb-1">Abusive Content:</strong> Transmit defamatory, profane, threatening, or infringing text within team names or notes.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8 -->
+            <section id="section-8" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">08.</span> Intellectual Property Rights
+                </h2>
+                <p class="text-sm leading-relaxed">
+                    The SplitSync name, logo, custom graphics, source code, visual design, and user interfaces are the intellectual property of developer <strong>Dhruvin Kapadiya</strong>. You are granted a revocable, non-exclusive, non-transferable, limited license to download and use the application on personal devices strictly for personal, non-commercial expense tracking.
+                </p>
+            </section>
+
+            <!-- Section 9 -->
+            <section id="section-9" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">09.</span> Third-Party Services & Advertisements
+                </h2>
+                <p class="text-sm leading-relaxed">
+                    SplitSync displays advertisements served through <strong>Google AdMob</strong>. Your interactions with advertisers or commercial content accessed via advertisements are strictly between you and the respective third party. We do not endorse, warrant, or assume liability for third-party products, services, or websites linked through AdMob advertisements.
+                </p>
+            </section>
+
+            <!-- Section 10 -->
+            <section id="section-10" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">10.</span> Account Suspension, Termination & Deletion
+                </h2>
+                <p class="mb-3 text-sm">
+                    You may terminate your account at any time by visiting our dedicated <a href="./delete-account/" class="text-accent underline hover:text-white">Account Deletion page</a>.
+                </p>
+                <p class="text-sm">
+                    We reserve the right to suspend, disable, or terminate any user account without prior notice if we reasonably determine that the user has violated these Terms, engaged in fraudulent activity, attempted to exploit database endpoints, or endangered the security of SplitSync or its users.
+                </p>
+            </section>
+
+            <!-- Section 11 -->
+            <section id="section-11" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">11.</span> Service Availability & Maintenance
+                </h2>
+                <p class="text-sm leading-relaxed">
+                    SplitSync is provided on an "as is" and "as available" basis. While we strive to maintain uninterrupted service and high uptime through Google Firebase Cloud architecture, we do not warrant that SplitSync will operate without interruption, delays, data synchronization lags, or bugs. We reserve the right to modify, upgrade, or temporarily suspend services for routine maintenance.
+                </p>
+            </section>
+
+            <!-- Section 12 -->
+            <section id="section-12" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">12.</span> Disclaimer of Warranties
+                </h2>
+                <p class="text-sm uppercase tracking-wide bg-surface p-4 rounded-xl border border-gray-800 text-gray-400">
+                    TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, SPLITSYNC IS PROVIDED WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT CALCULATIONS WILL BE ENTIRELY ERROR-FREE OR THAT THE APP WILL MEET YOUR EXACT FINANCIAL ACCOUNTING REQUIREMENTS.
+                </p>
+            </section>
+
+            <!-- Section 13 -->
+            <section id="section-13" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">13.</span> Limitation of Liability
+                </h2>
+                <p class="text-sm leading-relaxed">
+                    Under no circumstances shall SplitSync, its developer Dhruvin Kapadiya, or third-party service providers be liable for any indirect, incidental, punitive, special, or consequential damages, including loss of funds, financial disputes among friends or roommates, lost profits, data loss, or device failure resulting from your use of or inability to use SplitSync, even if advised of the possibility of such damages.
+                </p>
+            </section>
+
+            <!-- Section 14 -->
+            <section id="section-14" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">14.</span> Changes to These Terms
+                </h2>
+                <p class="text-sm leading-relaxed">
+                    We may update these Terms periodically to reflect updates in functionality, legal requirements, or backend technologies. The revised version will be indicated by an updated "Effective Date" at the top of this page. Your continued use of SplitSync after such updates constitutes your acceptance of the amended Terms.
+                </p>
+            </section>
+
+            <!-- Section 15 -->
+            <section id="section-15" class="pt-4 border-t border-gray-800">
+                <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="text-accent text-lg font-mono">15.</span> Governing Law & Contact Information
+                </h2>
+                <p class="mb-4 text-sm">
+                    These Terms are governed by and construed in accordance with the laws of the Republic of India. For any disputes or questions regarding these Terms, please contact:
+                </p>
+                <div class="bg-surface border border-gray-800 p-5 rounded-xl space-y-2 text-sm">
+                    <p class="text-white font-semibold">SplitSync Legal Inquiry Contact</p>
+                    <p class="text-gray-300"><i class="fa-solid fa-user-tie text-accent w-5"></i> <strong>Developer:</strong> Dhruvin Kapadiya</p>
+                    <p class="text-gray-300"><i class="fa-solid fa-envelope text-accent w-5"></i> <strong>Email:</strong> <a href="mailto:dhruvinkapadiya218@gmail.com" class="text-accent hover:underline">dhruvinkapadiya218@gmail.com</a></p>
+                    <p class="text-gray-300"><i class="fa-solid fa-globe text-accent w-5"></i> <strong>Website:</strong> <a href="https://dhruvin107.github.io/SplitSync/" class="text-accent hover:underline">https://dhruvin107.github.io/SplitSync/</a></p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="bg-surface/80 border-t border-gray-800 mt-20 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img src="./ASSETS/app_icon.png" alt="SplitSync" class="w-8 h-8 rounded-lg">
+                        <span class="text-xl font-bold text-white">Split<span class="text-accent">Sync</span></span>
+                    </div>
+                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                        The smart group expense manager. Split bills, track shared spending, and settle debts with real-time sync across Android and Web.
+                    </p>
+                    <div class="flex items-center gap-3 text-gray-400 text-sm">
+                        <a href="https://github.com/Dhruvin107/SplitSync" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-card border border-gray-700 flex items-center justify-center hover:text-accent hover:border-accent transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="mailto:dhruvinkapadiya218@gmail.com" class="w-8 h-8 rounded-lg bg-card border border-gray-700 flex items-center justify-center hover:text-accent hover:border-accent transition-colors">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="./#hero" class="hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="./#about" class="hover:text-accent transition-colors">About SplitSync</a></li>
+                        <li><a href="./#how-it-works" class="hover:text-accent transition-colors">How It Works</a></li>
+                        <li><a href="./#features" class="hover:text-accent transition-colors">Key Features</a></li>
+                        <li><a href="./#faq" class="hover:text-accent transition-colors">Frequently Asked Questions</a></li>
+                        <li><a href="./#contact" class="hover:text-accent transition-colors">Contact Developer</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Applications -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Products & Access</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="./#webapp" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-solid fa-cloud text-xs"></i> Web Dashboard</a></li>
+                        <li><a href="./SplitSync.apk" download="SplitSync.apk" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-brands fa-android text-xs"></i> Android APK (v1.0)</a></li>
+                        <li><a href="./user_home_page.html" class="hover:text-accent transition-colors">User Home Portal</a></li>
+                        <li><a href="./add_expense_page.html" class="hover:text-accent transition-colors">Add Expense Page</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Legal -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Legal & Compliance</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="./privacy-policy/" class="hover:text-accent transition-colors">Privacy Policy</a></li>
+                        <li><a href="./terms-and-conditions/" class="text-accent font-medium">Terms & Conditions</a></li>
+                        <li><a href="./delete-account/" class="hover:text-red-400 transition-colors">Delete Account & Data</a></li>
+                        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Google AdMob Policies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 SplitSync. Designed & Developed by <span class="text-gray-300">Dhruvin Kapadiya</span>. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="./privacy-policy/" class="hover:text-gray-400">Privacy</a>
+                    <a href="./terms-and-conditions/" class="hover:text-gray-400">Terms</a>
+                    <a href="./delete-account/" class="hover:text-gray-400">Account Deletion</a>
+                    <a href="./sitemap.xml" class="hover:text-gray-400">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Drawer Script -->
+    <script>
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+    </script>
+</body>
+
+</html>

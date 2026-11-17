@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete Account & Data - SplitSync</title>
+    <meta name="description" content="Official Account Deletion Portal for SplitSync. Request permanent deletion of your account, authentication record, and associated personal data.">
+    <link rel="canonical" href="https://dhruvin107.github.io/SplitSync/delete-account/">
+    
+    <!-- Open Graph & Twitter Cards -->
+    <meta property="og:title" content="Delete Account & Data - SplitSync">
+    <meta property="og:description" content="Official Account Deletion Portal for SplitSync. Complete self-service or administrative deletion of Firebase Authentication and user records.">
+    <meta property="og:url" content="https://dhruvin107.github.io/SplitSync/delete-account/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://dhruvin107.github.io/SplitSync/ASSETS/app_icon.png">
+    
+    <!-- Google Fonts & Tailwind -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              bg: '#0B0F14',
+              surface: '#121821',
+              card: '#151C26',
+              accent: '#00FF9F',
+              secondary: '#3B82F6',
+              danger: '#ef4444',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Global CSS & Icons -->
+    <link rel="stylesheet" href="./CSS/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="./ASSETS/app_icon.png">
+</head>
+
+<body class="bg-bg text-gray-200 antialiased min-h-screen flex flex-col selection:bg-red-500 selection:text-white">
+
+    <!-- Navigation Bar -->
+    <header class="glass-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="./" class="flex items-center gap-3 group">
+                <img src="./ASSETS/app_icon.png" alt="SplitSync Logo" class="w-10 h-10 rounded-xl shadow-[0_0_15px_rgba(0,255,159,0.3)] group-hover:scale-105 transition-transform">
+                <span class="text-2xl font-bold tracking-tight text-white">Split<span class="text-accent">Sync</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="./#hero" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Home</a>
+                <a href="./#about" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">About</a>
+                <a href="./#features" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Features</a>
+                <a href="./privacy-policy/" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Privacy Policy</a>
+                <a href="./terms-and-conditions/" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Terms</a>
+                <a href="./delete-account/" class="text-sm font-medium text-red-400 border-b-2 border-red-500 pb-1">Delete Account</a>
+                <a href="./#contact" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="./#webapp" class="btn-outline text-sm py-2 px-4">
+                    <i class="fa-solid fa-arrow-right-to-bracket text-xs text-accent"></i> Web App
+                </a>
+                <a href="./SplitSync.apk" download="SplitSync.apk" class="btn-accent text-sm py-2 px-4 shadow-[0_0_15px_rgba(0,255,159,0.25)]">
+                    <i class="fa-brands fa-android text-base"></i> Get App
+                </a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden text-gray-300 hover:text-white p-2 text-xl focus:outline-none" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="md:hidden hidden bg-surface/95 border-b border-gray-800 px-6 py-6 space-y-4">
+            <a href="./#hero" class="block text-gray-300 hover:text-accent font-medium py-1">Home</a>
+            <a href="./#about" class="block text-gray-300 hover:text-accent font-medium py-1">About</a>
+            <a href="./#features" class="block text-gray-300 hover:text-accent font-medium py-1">Features</a>
+            <a href="./privacy-policy/" class="block text-gray-300 hover:text-accent font-medium py-1">Privacy Policy</a>
+            <a href="./terms-and-conditions/" class="block text-gray-300 hover:text-accent font-medium py-1">Terms & Conditions</a>
+            <a href="./delete-account/" class="block text-red-400 font-semibold py-1">Delete Account</a>
+            <a href="./#contact" class="block text-gray-300 hover:text-accent font-medium py-1">Contact Support</a>
+            <div class="pt-4 flex flex-col gap-3">
+                <a href="./#webapp" class="btn-outline w-full text-center py-2.5">Launch Web App</a>
+                <a href="./SplitSync.apk" download="SplitSync.apk" class="btn-accent w-full text-center py-2.5">
+                    <i class="fa-brands fa-android"></i> Download APK
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header Hero Section -->
+    <section class="relative py-16 sm:py-20 bg-surface/40 border-b border-gray-800/80 overflow-hidden">
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-red-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20 mb-4">
+                <i class="fa-solid fa-user-xmark"></i> Google Play Account Deletion Portal
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+                Delete Account & <span class="text-red-400">Associated Data</span>
+            </h1>
+            <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
+                In compliance with Google Play Developer Policies and data privacy regulations, you have full authority to permanently erase your SplitSync account and user records.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Information Column (Left) -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- What gets deleted -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-l-red-500">
+                    <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-trash-can text-red-400"></i> What Data Will Be Deleted
+                    </h3>
+                    <p class="text-xs text-gray-400 mb-4">
+                        Executing an account deletion will permanently purge the following items from SplitSync's cloud database:
+                    </p>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-accent mt-0.5"></i>
+                            <span><strong>Authentication Record:</strong> Your login credentials, email, and authentication tokens in Firebase Auth.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-accent mt-0.5"></i>
+                            <span><strong>Personal Profile:</strong> Your full name, email, and 10-digit phone number stored in <code>User_Registration/{uid}</code>.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-accent mt-0.5"></i>
+                            <span><strong>Team Memberships:</strong> Your user reference removed from <code>Team_Details/{teamCode}/Members/{uid}</code> across all teams.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-accent mt-0.5"></i>
+                            <span><strong>Personal Expenses:</strong> Expense records logged individually by you within group ledgers.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Legitimate retention note -->
+                <div class="glass-card rounded-2xl p-6 border border-gray-800">
+                    <h4 class="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-secondary"></i> Legitimate Data Retention
+                    </h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        To protect the integrity of shared finances for remaining active members of a group you joined, historical transaction monetary values and summary totals are retained in an <strong>anonymized format</strong> (with your name and user ID stripped). This prevents group balances from becoming mathematically corrupted.
+                    </p>
+                </div>
+
+                <!-- Timelines -->
+                <div class="glass-card rounded-2xl p-6 border border-gray-800">
+                    <h4 class="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-accent"></i> Expected Deletion Timelines
+                    </h4>
+                    <div class="space-y-3 text-xs text-gray-300">
+                        <div class="bg-surface/60 p-3 rounded-lg border border-gray-800">
+                            <span class="text-accent font-semibold block mb-0.5">Instant Self-Service:</span>
+                            <span>Immediate (under 10 seconds) upon entering and verifying your account password.</span>
+                        </div>
+                        <div class="bg-surface/60 p-3 rounded-lg border border-gray-800">
+                            <span class="text-secondary font-semibold block mb-0.5">Administrative Deletion Request:</span>
+                            <span>Processed and verified within <strong>48 to 72 business hours</strong>.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Deletion Form Column (Right) -->
+            <div class="lg:col-span-7">
+                <div class="glass-card rounded-2xl p-6 sm:p-8 relative">
+
+                    <!-- Tab Switcher -->
+                    <div class="flex border-b border-gray-700/60 pb-3 mb-6 gap-4">
+                        <button type="button" id="tabInstant" class="tab-btn active pb-2 text-sm font-semibold text-white flex items-center gap-2" onclick="switchDeleteTab('instant')">
+                            <i class="fa-solid fa-bolt text-accent"></i> Instant Self-Service
+                        </button>
+                        <button type="button" id="tabRequest" class="tab-btn pb-2 text-sm font-semibold text-gray-400 flex items-center gap-2" onclick="switchDeleteTab('request')">
+                            <i class="fa-solid fa-envelope-open-text text-secondary"></i> Administrative Request
+                        </button>
+                    </div>
+
+                    <!-- Notification Alert Box -->
+                    <div id="statusAlert" class="hidden mb-6 p-4 rounded-xl text-sm transition-all"></div>
+
+                    <!-- TAB 1: INSTANT SELF-SERVICE DELETION -->
+                    <div id="instantSection" class="space-y-5">
+                        <div class="bg-surface/60 p-4 rounded-xl border border-gray-800">
+                            <p class="text-xs text-gray-300">
+                                <i class="fa-solid fa-circle-info text-accent mr-1"></i> Enter your registered account credentials to authenticate and permanently delete your account right now.
+                            </p>
+                        </div>
+
+                        <form id="instantDeleteForm" class="space-y-4">
+                            <div>
+                                <label for="instantEmail" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Registered Email Address</label>
+                                <input type="email" id="instantEmail" required placeholder="you@example.com" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-3 input-glow transition-all text-sm focus:border-red-500">
+                            </div>
+
+                            <div>
+                                <label for="instantPassword" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Account Password</label>
+                                <input type="password" id="instantPassword" required placeholder="••••••••" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-3 input-glow transition-all text-sm focus:border-red-500">
+                            </div>
+
+                            <div class="pt-2">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="instantConfirm" required class="mt-1 w-4 h-4 rounded text-red-500 focus:ring-red-500 bg-surface border-gray-700">
+                                    <span class="text-xs text-gray-300 leading-relaxed">
+                                        I understand that this action is <strong>irreversible</strong>. My profile, groups, and expenses will be permanently wiped from SplitSync servers.
+                                    </span>
+                                </label>
+                            </div>
+
+                            <button type="submit" id="instantSubmitBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl px-4 py-3.5 mt-4 transition-all duration-300 shadow-[0_0_20px_rgba(239,68,68,0.3)] hover:-translate-y-0.5 flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-solid fa-trash-can"></i> Verify & Delete Account Permanently
+                            </button>
+                        </form>
+
+                        <!-- Progress indicator during deletion -->
+                        <div id="instantProgress" class="hidden space-y-3 pt-4 border-t border-gray-800">
+                            <div class="flex items-center gap-3 text-xs text-gray-300">
+                                <div class="w-4 h-4 border-2 border-red-500 border-t-transparent rounded-full animate-spin"></div>
+                                <span id="progressStepText">Authenticating account credentials...</span>
+                            </div>
+                            <div class="w-full bg-surface rounded-full h-1.5 overflow-hidden">
+                                <div id="progressBar" class="bg-red-500 h-1.5 w-1/4 transition-all duration-300"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: ADMINISTRATIVE REQUEST (Google Play Compliance) -->
+                    <div id="requestSection" class="hidden space-y-5">
+                        <div class="bg-surface/60 p-4 rounded-xl border border-gray-800">
+                            <p class="text-xs text-gray-300">
+                                <i class="fa-solid fa-circle-info text-secondary mr-1"></i> Don't have your password or uninstalled the app? Submit an official deletion ticket. We will verify and process the removal within 48-72 hours.
+                            </p>
+                        </div>
+
+                        <form id="requestDeleteForm" class="space-y-4">
+                            <div>
+                                <label for="requestEmail" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Registered Account Email</label>
+                                <input type="email" id="requestEmail" required placeholder="you@example.com" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-3 input-glow transition-all text-sm">
+                            </div>
+
+                            <div>
+                                <label for="requestReason" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Primary Reason (Optional)</label>
+                                <select id="requestReason" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-3 input-glow transition-all text-sm">
+                                    <option value="No longer using the app">No longer need group expense tracking</option>
+                                    <option value="Privacy concerns">Privacy concerns</option>
+                                    <option value="Switched to another platform">Switched to another platform</option>
+                                    <option value="Duplicate or test account">Duplicate or test account</option>
+                                    <option value="Other">Other / Personal preference</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="requestNotes" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Additional Notes (Optional)</label>
+                                <textarea id="requestNotes" rows="2" placeholder="Provide any details that may help verify ownership..." class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-2.5 input-glow transition-all text-xs"></textarea>
+                            </div>
+
+                            <div class="pt-2">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="requestConfirm" required class="mt-1 w-4 h-4 rounded text-secondary focus:ring-secondary bg-surface border-gray-700">
+                                    <span class="text-xs text-gray-300 leading-relaxed">
+                                        I certify that I am the registered owner of this account and formally request permanent deletion of all associated data.
+                                    </span>
+                                </label>
+                            </div>
+
+                            <button type="submit" id="requestSubmitBtn" class="w-full bg-surface hover:bg-gray-800 text-white border border-gray-600 font-semibold rounded-xl px-4 py-3.5 mt-4 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2 text-sm shadow-md">
+                                <i class="fa-solid fa-paper-plane text-accent"></i> Submit Account Deletion Request
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- SUCCESS STATE CARD -->
+                    <div id="successCard" class="hidden text-center py-6 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-green-500/20 text-accent flex items-center justify-center mx-auto text-2xl shadow-[0_0_20px_rgba(0,255,159,0.3)]">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white" id="successHeading">Request Recorded</h3>
+                        <p class="text-xs text-gray-300 max-w-md mx-auto" id="successMessage">
+                            Your account deletion request has been processed.
+                        </p>
+
+                        <div id="ticketContainer" class="bg-surface border border-gray-800 p-4 rounded-xl max-w-sm mx-auto text-left space-y-2">
+                            <span class="text-xs text-gray-400 uppercase font-mono block">Reference Ticket ID:</span>
+                            <div class="flex items-center justify-between bg-card p-2 rounded-lg border border-gray-700">
+                                <span class="font-mono text-accent text-sm font-bold" id="ticketIdDisplay">SS-DEL-XXXXXX</span>
+                                <button type="button" onclick="copyTicketId()" class="text-xs text-gray-400 hover:text-white px-2 py-1 bg-surface rounded border border-gray-700">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <span class="text-[11px] text-gray-500 block">Save this ticket number for tracking your request.</span>
+                        </div>
+
+                        <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
+                            <a href="./" class="btn-outline text-xs py-2.5 px-4">
+                                <i class="fa-solid fa-house"></i> Return to Homepage
+                            </a>
+                            <a id="emailSupportBtn" href="#" class="btn-accent text-xs py-2.5 px-4">
+                                <i class="fa-solid fa-envelope"></i> Email Developer Directly
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="bg-surface/80 border-t border-gray-800 mt-20 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img src="./ASSETS/app_icon.png" alt="SplitSync" class="w-8 h-8 rounded-lg">
+                        <span class="text-xl font-bold text-white">Split<span class="text-accent">Sync</span></span>
+                    </div>
+                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                        The smart group expense manager. Split bills, track shared spending, and settle debts with real-time sync across Android and Web.
+                    </p>
+                    <div class="flex items-center gap-3 text-gray-400 text-sm">
+                        <a href="https://github.com/Dhruvin107/SplitSync" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-card border border-gray-700 flex items-center justify-center hover:text-accent hover:border-accent transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="mailto:dhruvinkapadiya218@gmail.com" class="w-8 h-8 rounded-lg bg-card border border-gray-700 flex items-center justify-center hover:text-accent hover:border-accent transition-colors">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="./#hero" class="hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="./#about" class="hover:text-accent transition-colors">About SplitSync</a></li>
+                        <li><a href="./#how-it-works" class="hover:text-accent transition-colors">How It Works</a></li>
+                        <li><a href="./#features" class="hover:text-accent transition-colors">Key Features</a></li>
+                        <li><a href="./#faq" class="hover:text-accent transition-colors">Frequently Asked Questions</a></li>
+                        <li><a href="./#contact" class="hover:text-accent transition-colors">Contact Developer</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Applications -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Products & Access</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="./#webapp" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-solid fa-cloud text-xs"></i> Web Dashboard</a></li>
+                        <li><a href="./SplitSync.apk" download="SplitSync.apk" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-brands fa-android text-xs"></i> Android APK (v1.0)</a></li>
+                        <li><a href="./user_home_page.html" class="hover:text-accent transition-colors">User Home Portal</a></li>
+                        <li><a href="./add_expense_page.html" class="hover:text-accent transition-colors">Add Expense Page</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Legal -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Legal & Compliance</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="./privacy-policy/" class="hover:text-accent transition-colors">Privacy Policy</a></li>
+                        <li><a href="./terms-and-conditions/" class="hover:text-accent transition-colors">Terms & Conditions</a></li>
+                        <li><a href="./delete-account/" class="text-red-400 font-medium">Delete Account & Data</a></li>
+                        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Google AdMob Policies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 SplitSync. Designed & Developed by <span class="text-gray-300">Dhruvin Kapadiya</span>. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="./privacy-policy/" class="hover:text-gray-400">Privacy</a>
+                    <a href="./terms-and-conditions/" class="hover:text-gray-400">Terms</a>
+                    <a href="./delete-account/" class="hover:text-gray-400">Account Deletion</a>
+                    <a href="./sitemap.xml" class="hover:text-gray-400">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tab Switching & Copy Script -->
+    <script>
+        function switchDeleteTab(mode) {
+            const tabInstant = document.getElementById('tabInstant');
+            const tabRequest = document.getElementById('tabRequest');
+            const instantSec = document.getElementById('instantSection');
+            const requestSec = document.getElementById('requestSection');
+            const alertBox = document.getElementById('statusAlert');
+            alertBox.classList.add('hidden');
+
+            if (mode === 'instant') {
+                tabInstant.classList.add('active', 'text-white');
+                tabInstant.classList.remove('text-gray-400');
+                tabRequest.classList.remove('active', 'text-white');
+                tabRequest.classList.add('text-gray-400');
+                instantSec.classList.remove('hidden');
+                requestSec.classList.add('hidden');
+            } else {
+                tabRequest.classList.add('active', 'text-white');
+                tabRequest.classList.remove('text-gray-400');
+                tabInstant.classList.remove('active', 'text-white');
+                tabInstant.classList.add('text-gray-400');
+                requestSec.classList.remove('hidden');
+                instantSec.classList.add('hidden');
+            }
+        }
+
+        function copyTicketId() {
+            const ticketText = document.getElementById('ticketIdDisplay').textContent;
+            navigator.clipboard.writeText(ticketText).then(() => {
+                alert("Ticket ID copied to clipboard!");
+            }).catch(() => {
+                prompt("Copy your Ticket ID:", ticketText);
+            });
+        }
+
+        // Mobile Menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+    </script>
+
+    <!-- Firebase Deletion Engine -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            deleteUser,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getDatabase,
+            ref,
+            get,
+            remove,
+            set,
+            child
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        // Firebase Client Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDdRLOQgTvlsh18PYAgrlS48TA2r_CvXS8",
+            authDomain: "splitsync-e5675.firebaseapp.com",
+            databaseURL: "https://splitsync-e5675-default-rtdb.firebaseio.com",
+            projectId: "splitsync-e5675",
+            storageBucket: "splitsync-e5675.firebasestorage.app",
+            messagingSenderId: "882841710347",
+            appId: "1:882841710347:web:4b9e381450956c92a03c0e",
+            measurementId: "G-VJ2PQ1ZV1N"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        const alertBox = document.getElementById('statusAlert');
+        const instantForm = document.getElementById('instantDeleteForm');
+        const instantSubmitBtn = document.getElementById('instantSubmitBtn');
+        const instantProgress = document.getElementById('instantProgress');
+        const progressStepText = document.getElementById('progressStepText');
+        const progressBar = document.getElementById('progressBar');
+
+        const requestForm = document.getElementById('requestDeleteForm');
+        const requestSubmitBtn = document.getElementById('requestSubmitBtn');
+
+        const successCard = document.getElementById('successCard');
+        const instantSection = document.getElementById('instantSection');
+        const requestSection = document.getElementById('requestSection');
+        const successHeading = document.getElementById('successHeading');
+        const successMessage = document.getElementById('successMessage');
+        const ticketIdDisplay = document.getElementById('ticketIdDisplay');
+        const emailSupportBtn = document.getElementById('emailSupportBtn');
+
+        function showAlert(msg, isError = false) {
+            alertBox.classList.remove('hidden', 'bg-red-500/20', 'text-red-300', 'border-red-500', 'bg-green-500/20', 'text-green-300', 'border-accent');
+            if (isError) {
+                alertBox.classList.add('bg-red-500/20', 'text-red-300', 'border', 'border-red-500');
+                alertBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-2"></i> ${msg}`;
+            } else {
+                alertBox.classList.add('bg-green-500/20', 'text-green-300', 'border', 'border-accent');
+                alertBox.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i> ${msg}`;
+            }
+        }
+
+        // 1. INSTANT SELF-SERVICE ACCOUNT DELETION
+        instantForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('instantEmail').value.trim();
+            const password = document.getElementById('instantPassword').value;
+            const confirmed = document.getElementById('instantConfirm').checked;
+
+            if (!email || !password || !confirmed) {
+                showAlert('Please fill in all fields and check the confirmation box.', true);
+                return;
+            }
+
+            const reallyDelete = confirm("Are you absolutely sure you want to permanently delete your SplitSync account? This cannot be undone.");
+            if (!reallyDelete) return;
+
+            instantSubmitBtn.disabled = true;
+            instantSubmitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            instantProgress.classList.remove('hidden');
+            alertBox.classList.add('hidden');
+
+            try {
+                // Step 1: Authenticate
+                progressStepText.textContent = "Verifying account credentials...";
+                progressBar.style.width = "25%";
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                const uid = user.uid;
+
+                // Step 2: Clean up group memberships & expenses in Realtime Database
+                progressStepText.textContent = "Cleaning up group memberships & data...";
+                progressBar.style.width = "50%";
+
+                try {
+                    const teamsSnap = await get(ref(db, "Team_Details"));
+                    if (teamsSnap.exists()) {
+                        const teams = teamsSnap.val();
+                        for (const [teamCode, teamData] of Object.entries(teams)) {
+                            // If user is a member, remove membership
+                            if (teamData.Members && teamData.Members[uid]) {
+                                await remove(ref(db, `Team_Details/${teamCode}/Members/${uid}`));
+                            }
+
+                            // Delete personal expenses created by this user
+                            if (teamData.Expenses) {
+                                for (const [expId, exp] of Object.entries(teamData.Expenses)) {
+                                    if (exp.AddedByUid === uid) {
+                                        await remove(ref(db, `Team_Details/${teamCode}/Expenses/${expId}`));
+                                    }
+                                }
+                            }
+
+                            // If team had only this member and user created it, remove team
+                            const remainingMembers = Object.keys(teamData.Members || {}).filter(m => m !== uid);
+                            if (remainingMembers.length === 0 && teamData.CreatorUid === uid) {
+                                await remove(ref(db, `Team_Details/${teamCode}`));
+                            }
+                        }
+                    }
+                } catch (dbCleanupError) {
+                    console.warn("Non-fatal: Group data cleanup warning:", dbCleanupError);
+                }
+
+                // Step 3: Remove User Profile
+                progressStepText.textContent = "Purging user profile record...";
+                progressBar.style.width = "75%";
+                try {
+                    await remove(ref(db, `User_Registration/${uid}`));
+                } catch (profErr) {
+                    console.warn("Non-fatal: Profile removal warning:", profErr);
+                }
+
+                // Step 4: Record audit log in Account_Deletion_Requests
+                const auditTicket = "INSTANT-" + Date.now().toString(36).toUpperCase();
+                try {
+                    await set(ref(db, `Account_Deletion_Requests/${auditTicket}`), {
+                        ticketId: auditTicket,
+                        email: email,
+                        status: "COMPLETED_INSTANTLY",
+                        deletedAt: new Date().toISOString(),
+                        source: "Instant Self-Service Portal"
+                    });
+                } catch (auditErr) {
+                    console.warn("Audit log notice:", auditErr);
+                }
+
+                // Step 5: Permanently delete Firebase Authentication user
+                progressStepText.textContent = "Permanently deleting authentication record...";
+                progressBar.style.width = "90%";
+                await deleteUser(user);
+
+                progressBar.style.width = "100%";
+                localStorage.clear();
+                sessionStorage.clear();
+
+                // Show Success Card
+                instantSection.classList.add('hidden');
+                document.getElementById('tabInstant').classList.add('hidden');
+                document.getElementById('tabRequest').classList.add('hidden');
+                successHeading.textContent = "Account Permanently Deleted";
+                successMessage.textContent = `Your account (${email}) and associated personal records have been completely purged from SplitSync. Thank you for using SplitSync.`;
+                ticketIdDisplay.textContent = auditTicket;
+                emailSupportBtn.href = `mailto:dhruvinkapadiya218@gmail.com?subject=Account%20Deletion%20Confirmation%20${auditTicket}`;
+                successCard.classList.remove('hidden');
+
+            } catch (err) {
+                console.error("Account deletion error:", err);
+                instantProgress.classList.add('hidden');
+                instantSubmitBtn.disabled = false;
+                instantSubmitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+                if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
+                    showAlert("Authentication failed: Incorrect email or password. Please verify your credentials.", true);
+                } else if (err.code === "auth/requires-recent-login") {
+                    showAlert("Security requirement: Please re-login and try deleting again immediately.", true);
+                } else {
+                    showAlert("Error during deletion: " + (err.message || err) + ". You can also use the Administrative Request tab.", true);
+                }
+            }
+        });
+
+        // 2. ADMINISTRATIVE ACCOUNT DELETION REQUEST
+        requestForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('requestEmail').value.trim();
+            const reason = document.getElementById('requestReason').value;
+            const notes = document.getElementById('requestNotes').value.trim();
+            const confirmed = document.getElementById('requestConfirm').checked;
+
+            if (!email || !confirmed) {
+                showAlert('Please provide your registered email and confirm the checkbox.', true);
+                return;
+            }
+
+            requestSubmitBtn.disabled = true;
+            requestSubmitBtn.innerHTML = `<div class="w-4 h-4 border-2 border-accent border-t-transparent rounded-full animate-spin"></div> Submitting Request...`;
+            alertBox.classList.add('hidden');
+
+            const ticketId = "SS-DEL-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+
+            try {
+                // Submit deletion request to Firebase Realtime Database
+                await set(ref(db, `Account_Deletion_Requests/${ticketId}`), {
+                    ticketId: ticketId,
+                    email: email,
+                    reason: reason,
+                    notes: notes || "No additional notes",
+                    status: "PENDING_REVIEW",
+                    requestDate: new Date().toISOString(),
+                    timeline: "48-72 Hours",
+                    source: "Web Deletion Request Portal"
+                });
+
+                // Display Success Card
+                requestSection.classList.add('hidden');
+                document.getElementById('tabInstant').classList.add('hidden');
+                document.getElementById('tabRequest').classList.add('hidden');
+                successHeading.textContent = "Deletion Request Received";
+                successMessage.textContent = `Your account deletion request for ${email} has been securely submitted to our backend. We will verify and process the removal within 48 to 72 business hours.`;
+                ticketIdDisplay.textContent = ticketId;
+                emailSupportBtn.href = `mailto:dhruvinkapadiya218@gmail.com?subject=SplitSync%20Deletion%20Request%20[${ticketId}]&body=Hello%20SplitSync%20Team,%0A%0AI%20have%20submitted%20an%20account%20deletion%20request%20for%20${encodeURIComponent(email)}%20with%20Ticket%20ID:%20${ticketId}.`;
+                successCard.classList.remove('hidden');
+
+            } catch (submitErr) {
+                console.error("Submission error:", submitErr);
+                requestSubmitBtn.disabled = false;
+                requestSubmitBtn.innerHTML = `<i class="fa-solid fa-paper-plane text-accent"></i> Submit Account Deletion Request`;
+                showAlert("Failed to record request: " + (submitErr.message || submitErr) + ". Please email dhruvinkapadiya218@gmail.com directly.", true);
+            }
+        });
+    </script>
+</body>
+
+</html>

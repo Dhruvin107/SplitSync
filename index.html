@@ -4,10 +4,19 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SplitSync - Login & Register</title>
+    <title>SplitSync - Smart Shared Expense Tracker & Bill Splitter for Groups</title>
+    <meta name="description" content="SplitSync helps friends, roommates, and travel groups manage shared expenses and calculate who owes whom. Real-time Firebase sync across Android and Web.">
+    <link rel="canonical" href="https://dhruvin107.github.io/SplitSync/">
+    
+    <!-- Open Graph & Social Meta -->
+    <meta property="og:title" content="SplitSync - Smart Shared Expense Tracker & Bill Splitter">
+    <meta property="og:description" content="Manage shared expenses effortlessly for trips, roommates, and outings. Calculate exact balances and minimal debt settlements in real time.">
+    <meta property="og:url" content="https://dhruvin107.github.io/SplitSync/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://dhruvin107.github.io/SplitSync/ASSETS/app_icon.png">
     
     <!-- Google Fonts & Tailwind -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -33,168 +42,903 @@
     <!-- Global CSS & Icons -->
     <link rel="stylesheet" href="./CSS/global.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="./ASSETS/app_icon.png">
 
     <style>
-        body {
-            background: linear-gradient(135deg, #0B0F14 0%, #121821 100%);
-            min-height: 100vh;
-        }
-
-        #loaderOverlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(11, 15, 20, 0.9);
-            backdrop-filter: blur(8px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            display: none;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .tab-btn {
-            position: relative;
-            color: #94a3b8;
-            transition: color 0.3s;
-        }
-        .tab-btn.active {
-            color: #00FF9F;
-            font-weight: 600;
-        }
-        .tab-btn::after {
-            content: '';
+        .gradient-glow {
             position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: transparent;
-            transition: background 0.3s;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            filter: blur(140px);
+            pointer-events: none;
+            opacity: 0.12;
+            z-index: 0;
         }
-        .tab-btn.active::after {
-            background: #00FF9F;
+
+        .hero-mesh {
+            background-image: radial-gradient(rgba(0, 255, 159, 0.08) 1px, transparent 1px), radial-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .faq-item[open] .faq-icon {
+            transform: rotate(180deg);
         }
     </style>
 </head>
 
-<body class="text-gray-200 antialiased flex justify-center items-center p-4 relative overflow-hidden">
-    <!-- Abstract Background shapes -->
-    <div class="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-accent/5 blur-[120px] pointer-events-none"></div>
-    <div class="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-secondary/5 blur-[120px] pointer-events-none"></div>
+<body class="bg-bg text-gray-200 antialiased min-h-screen flex flex-col selection:bg-accent selection:text-bg relative">
 
-    <div id="loaderOverlay">
+    <!-- Ambient Background Lighting -->
+    <div class="gradient-glow top-[-15%] left-[-10%] bg-accent"></div>
+    <div class="gradient-glow top-[30%] right-[-15%] bg-secondary"></div>
+    <div class="gradient-glow bottom-[-10%] left-[20%] bg-accent"></div>
+
+    <!-- Global Loader Overlay -->
+    <div id="loaderOverlay" class="fixed inset-0 bg-[#0B0F14]/90 backdrop-blur-md flex-col gap-4 items-center justify-center z-[9999]" style="display: none;">
         <div class="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
-        <span class="text-accent font-medium tracking-wider">Loading...</span>
+        <span class="text-accent font-medium tracking-wider">Syncing with SplitSync Cloud...</span>
     </div>
 
-    <div class="glass-card w-full max-w-md p-8 rounded-2xl z-10 relative">
-        <div class="text-center mb-8">
-            <h2 class="text-3xl font-bold text-white mb-2 tracking-tight">Split<span class="text-accent">Sync</span></h2>
-            <p class="text-gray-400 text-sm">Manage your shared expenses easily</p>
+    <!-- Navigation Bar -->
+    <header class="glass-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="./" class="flex items-center gap-3 group">
+                <img src="./ASSETS/app_icon.png" alt="SplitSync Logo" class="w-10 h-10 rounded-xl shadow-[0_0_15px_rgba(0,255,159,0.3)] group-hover:scale-105 transition-transform">
+                <span class="text-2xl font-bold tracking-tight text-white">Split<span class="text-accent">Sync</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="#hero" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Home</a>
+                <a href="#about" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">About</a>
+                <a href="#how-it-works" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">How It Works</a>
+                <a href="#features" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Features</a>
+                <a href="#webapp" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">Web App</a>
+                <a href="#faq" class="text-sm font-medium text-gray-300 hover:text-accent transition-colors">FAQ</a>
+                <a href="./privacy-policy/" class="text-sm font-medium text-gray-400 hover:text-accent transition-colors">Privacy</a>
+                <a href="./terms-and-conditions/" class="text-sm font-medium text-gray-400 hover:text-accent transition-colors">Terms</a>
+                <a href="./delete-account/" class="text-sm font-medium text-red-400/80 hover:text-red-400 transition-colors">Delete Account</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="#webapp" class="btn-outline text-xs sm:text-sm py-2 px-4">
+                    <i class="fa-solid fa-arrow-right-to-bracket text-accent text-xs"></i> Sign In
+                </a>
+                <button type="button" onclick="forceDownload()" class="btn-accent text-xs sm:text-sm py-2 px-4 shadow-[0_0_15px_rgba(0,255,159,0.25)]">
+                    <i class="fa-brands fa-android text-base"></i> Download App
+                </button>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobileMenuBtn" type="button" class="lg:hidden text-gray-300 hover:text-white p-2 text-xl focus:outline-none" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars" id="menuIcon"></i>
+            </button>
         </div>
 
-        <div class="flex gap-4 mb-8 border-b border-gray-700/50 pb-2">
-            <button type="button" class="flex-1 tab-btn active pb-2" id="login-tab" onclick="switchTab('login')">Login</button>
-            <button type="button" class="flex-1 tab-btn pb-2" id="register-tab" onclick="switchTab('register')">Register</button>
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-surface/95 border-b border-gray-800 px-6 py-6 space-y-3">
+            <a href="#hero" class="block text-gray-300 hover:text-accent font-medium py-1">Home</a>
+            <a href="#about" class="block text-gray-300 hover:text-accent font-medium py-1">About SplitSync</a>
+            <a href="#how-it-works" class="block text-gray-300 hover:text-accent font-medium py-1">How It Works</a>
+            <a href="#features" class="block text-gray-300 hover:text-accent font-medium py-1">Key Features</a>
+            <a href="#webapp" class="block text-accent font-semibold py-1">Web App Access</a>
+            <a href="#faq" class="block text-gray-300 hover:text-accent font-medium py-1">FAQ</a>
+            <a href="./privacy-policy/" class="block text-gray-400 hover:text-accent font-medium py-1">Privacy Policy</a>
+            <a href="./terms-and-conditions/" class="block text-gray-400 hover:text-accent font-medium py-1">Terms & Conditions</a>
+            <a href="./delete-account/" class="block text-red-400 font-medium py-1">Delete Account & Data</a>
+            <div class="pt-4 flex flex-col gap-3">
+                <a href="#webapp" class="btn-outline w-full text-center py-2.5">Sign In to Web App</a>
+                <button type="button" onclick="forceDownload()" class="btn-accent w-full text-center py-2.5">
+                    <i class="fa-brands fa-android"></i> Download Android APK (v1.0)
+                </button>
+            </div>
         </div>
+    </header>
 
-        <!-- LOGIN FORM -->
-        <div id="login" class="block transition-opacity duration-300">
-            <form id="loginForm" novalidate class="flex flex-col gap-5">
-                <div>
-                    <label for="loginEmail" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Email address</label>
-                    <input type="email" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-3 input-glow transition-all" id="loginEmail" placeholder="you@example.com" required>
-                </div>
-                <div>
-                    <label for="loginPassword" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Password</label>
-                    <input type="password" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-3 input-glow transition-all" id="loginPassword" placeholder="••••••••" minlength="6" required>
-                </div>
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="relative pt-16 pb-20 md:pt-24 md:pb-28 hero-mesh border-b border-gray-800/80 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
-                <button type="submit" class="w-full bg-accent text-bg font-semibold rounded-xl px-4 py-3 mt-2 hover:bg-green-400 hover:shadow-[0_0_20px_rgba(0,255,159,0.3)] hover:-translate-y-0.5 transition-all duration-300">
-                    Sign In
-                </button>
+                <!-- Left Column: Copy & Actions -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/25">
+                        <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+                        SplitSync v1.0 • Real-Time Expense & Settlement Engine
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
+                        Split Bills, Settle Debts, <br class="hidden sm:inline">
+                        <span class="gradient-text-accent">Sync Expenses Seamlessly.</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        SplitSync helps <strong>friends, roommates, and travel groups</strong> manage shared expenses and effortlessly calculate who owes whom. Eliminate awkward math, track multi-member splits, and settle balances in minimal transactions.
+                    </p>
+
+                    <!-- Primary CTAs -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button type="button" onclick="forceDownload()" class="btn-accent w-full sm:w-auto text-base py-3.5 px-7 shadow-[0_0_25px_rgba(0,255,159,0.35)]">
+                            <i class="fa-brands fa-android text-xl"></i>
+                            <div class="text-left">
+                                <span class="block text-xs uppercase tracking-wider font-semibold opacity-80">Direct Download</span>
+                                <span class="font-bold">Download Android APK</span>
+                            </div>
+                        </button>
+
+                        <a href="#webapp" class="btn-secondary w-full sm:w-auto text-base py-3.5 px-6">
+                            <i class="fa-solid fa-cloud text-lg"></i>
+                            <div class="text-left">
+                                <span class="block text-xs uppercase tracking-wider font-semibold opacity-80">Browser Access</span>
+                                <span class="font-bold">Open Web Dashboard</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Trust indicators -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-gray-400">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-accent"></i>
+                            <span>100% Free to Use</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-accent"></i>
+                            <span>Real-Time Firebase Sync</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-accent"></i>
+                            <span>No Banking Info Required</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive SaaS Preview Mockup -->
+                <div class="lg:col-span-5 relative">
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 border border-white/10 shadow-2xl relative animate-float">
+                        
+                        <!-- Mockup App Header -->
+                        <div class="flex items-center justify-between border-b border-gray-800 pb-4 mb-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center text-accent text-lg">
+                                    <i class="fa-solid fa-umbrella-beach"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-white font-bold text-base leading-tight">Goa Roadtrip 2026</h3>
+                                    <span class="text-xs text-accent font-mono">Team Code: #GOA26</span>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-surface text-gray-300 px-3 py-1 rounded-full border border-gray-700">
+                                4 Active Members
+                            </span>
+                        </div>
+
+                        <!-- Live Metrics Preview -->
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <div class="bg-surface/80 p-3.5 rounded-xl border border-gray-800">
+                                <span class="text-[11px] text-gray-400 block font-medium">Total Trip Expense</span>
+                                <span class="text-2xl font-black text-white">₹38,400</span>
+                            </div>
+                            <div class="bg-surface/80 p-3.5 rounded-xl border border-accent/20">
+                                <span class="text-[11px] text-accent block font-medium">Your Net Balance</span>
+                                <span class="text-2xl font-black text-accent">+₹2,650</span>
+                            </div>
+                        </div>
+
+                        <!-- Live Feed Entries -->
+                        <div class="space-y-2.5 mb-5">
+                            <span class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold block">Recent Split Entries</span>
+                            
+                            <div class="bg-surface/60 p-3 rounded-xl border border-gray-800 flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center">
+                                        <i class="fa-solid fa-utensils"></i>
+                                    </div>
+                                    <div>
+                                        <strong class="text-white block">Beach Villa Dinner</strong>
+                                        <span class="text-gray-400 text-[11px]">Paid by Rohan • 4 members</span>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-white">₹4,800</span>
+                            </div>
+
+                            <div class="bg-surface/60 p-3 rounded-xl border border-gray-800 flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-accent/15 text-accent flex items-center justify-center">
+                                        <i class="fa-solid fa-gas-pump"></i>
+                                    </div>
+                                    <div>
+                                        <strong class="text-white block">Highway Fuel & Tolls</strong>
+                                        <span class="text-gray-400 text-[11px]">Paid by You • 4 members</span>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-white">₹3,200</span>
+                            </div>
+                        </div>
+
+                        <!-- Smart Settlement Box -->
+                        <div class="bg-card border border-accent/30 p-3.5 rounded-xl">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-gray-300 font-medium flex items-center gap-1.5">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-accent"></i>
+                                    Smart Settlement:
+                                </span>
+                                <span class="text-accent font-bold">Aarav owes You ₹850</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. STATS & CAPABILITIES BAR -->
+    <section class="py-10 bg-surface/50 border-b border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="space-y-1">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-white">100%</span>
+                    <p class="text-xs text-gray-400">Real-Time Firebase Sync</p>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-accent">Minimal</span>
+                    <p class="text-xs text-gray-400">Debt Transfer Algorithm</p>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-white">Custom</span>
+                    <p class="text-xs text-gray-400">Individual Member Splits</p>
+                </div>
+                <div class="space-y-1">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-secondary">Android & Web</span>
+                    <p class="text-xs text-gray-400">Cross-Platform Ledgers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT SPLITSYNC -->
+    <section id="about" class="py-20 md:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-secondary/10 text-secondary border border-secondary/20">
+                    <i class="fa-solid fa-bullseye"></i> Why SplitSync Was Built
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Never Ask <span class="gradient-text-accent">"Who Owes Whom?"</span> Again
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                    Sharing bills shouldn't require messy spreadsheets, forgotten sticky notes, or endless WhatsApp messages. SplitSync was created to bring radical simplicity, mathematical precision, and instant clarity to shared expenses.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Roommates -->
+                <div class="glass-card-interactive rounded-2xl p-8 space-y-5">
+                    <div class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent text-2xl">
+                        <i class="fa-solid fa-house-chimney-user"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Roommates & Flatmates</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Split apartment rent, electricity bills, Wi-Fi subscriptions, drinking water cans, cleaning supplies, and weekly shared groceries with total transparency.
+                    </p>
+                    <ul class="text-xs text-gray-300 space-y-2">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Monthly rent & utilities</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Recurring grocery tallies</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Clear monthly settlement</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Travel Groups -->
+                <div class="glass-card-interactive rounded-2xl p-8 space-y-5 border-t-2 border-t-accent">
+                    <div class="w-14 h-14 rounded-2xl bg-secondary/10 border border-secondary/25 flex items-center justify-center text-secondary text-2xl">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Travel Groups & Roadtrips</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Whether it’s a weekend getaway, a mountain trek, or an international vacation: track cab rides, hotel stays, fuel stops, and group dinners effortlessly.
+                    </p>
+                    <ul class="text-xs text-gray-300 space-y-2">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Multi-day trip budgets</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Custom participant inclusion</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Real-time balance updates</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Dinners & Hangouts -->
+                <div class="glass-card-interactive rounded-2xl p-8 space-y-5">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/25 flex items-center justify-center text-purple-400 text-2xl">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Friends & Hangouts</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        No more awkward calculations after group dinners, birthday gifts, movie tickets, or sports club bookings. Add the bill, split it, and settle instantly.
+                    </p>
+                    <ul class="text-xs text-gray-300 space-y-2">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Split uneven dinner bills</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Birthday gift contributions</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Zero mental math needed</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS -->
+    <section id="how-it-works" class="py-20 md:py-28 bg-surface/40 border-y border-gray-800/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20">
+                    <i class="fa-solid fa-diagram-project"></i> Effortless Process
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    How SplitSync Works in <span class="gradient-text-accent">3 Easy Steps</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    From setting up your first trip group to calculating the final settlements, SplitSync makes the entire journey frictionless.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <span class="text-5xl font-black text-gray-800 absolute top-6 right-6 select-none font-mono">01</span>
+                    <div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Create or Join a Team</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Start a new team in seconds. SplitSync generates a unique 6-character Team Code. Share it via WhatsApp or SMS, and friends join instantly.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <span class="text-5xl font-black text-gray-800 absolute top-6 right-6 select-none font-mono">02</span>
+                    <div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Log Expenses on the Fly</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Enter the amount, select who paid, and customize which members are included. Split equally or exclude members who didn't participate.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <span class="text-5xl font-black text-gray-800 absolute top-6 right-6 select-none font-mono">03</span>
+                    <div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Minimal Net Settlement</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        SplitSync automatically computes the optimal debt settlement matrix. Instead of 12 messy payments, settle all balances in 2-3 clean transfers.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. KEY FEATURES SECTION -->
+    <section id="features" class="py-20 md:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20">
+                    <i class="fa-solid fa-sparkles"></i> Powerful Features
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Engineered for <span class="gradient-text-accent">Speed & Precision</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Discover why thousands of group members choose SplitSync to manage their shared finances.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 
-                <button type="button" onclick="forceDownload()" class="w-full bg-secondary/10 border border-secondary text-secondary font-medium rounded-xl px-4 py-3 mt-2 hover:bg-secondary hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-all duration-300 flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-android text-lg"></i> Download Android App
-                </button>
-
-                <script>
-                    function forceDownload() {
-                        const link = document.createElement('a');
-                        link.href = './SplitSync.apk';  // Path to your APK
-                        link.download = 'SplitSync.apk'; // File name for download
-                        document.body.appendChild(link);
-                        link.click();
-                        document.body.removeChild(link);
-                    }
-                </script>
-            </form>
-        </div>
-
-        <!-- REGISTER FORM -->
-        <div id="register" class="hidden transition-opacity duration-300">
-            <form id="registerForm" novalidate class="flex flex-col gap-4">
-                <div>
-                    <label for="fullName" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Full Name</label>
-                    <input type="text" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-2.5 input-glow transition-all" id="fullName" placeholder="John Doe" required>
-                </div>
-                <div>
-                    <label for="registerEmail" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Email address</label>
-                    <input type="email" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-2.5 input-glow transition-all" id="registerEmail" placeholder="you@example.com" required>
-                </div>
-                <div>
-                    <label for="phone" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Phone Number</label>
-                    <input type="tel" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-2.5 input-glow transition-all" id="phone" placeholder="9876543210" pattern="^[0-9]{10}$" required>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label for="registerPassword" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Password</label>
-                        <input type="password" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-2.5 input-glow transition-all" id="registerPassword" placeholder="••••••••" minlength="6" required>
+                <!-- Feature 1 -->
+                <div class="glass-card-interactive rounded-2xl p-7 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-arrows-rotate"></i>
                     </div>
-                    <div>
-                        <label for="confirmPassword" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Confirm</label>
-                        <input type="password" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-2.5 input-glow transition-all" id="confirmPassword" placeholder="••••••••" required>
+                    <h4 class="text-lg font-bold text-white">Real-Time Firebase Sync</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Any expense added by a friend instantly updates on your phone and browser dashboard through high-speed cloud WebSockets.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card-interactive rounded-2xl p-7 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-users-viewfinder"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Individual Member Selection</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Don't force people to pay for things they didn't consume. Check and uncheck specific participants per transaction with one tap.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card-interactive rounded-2xl p-7 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Debt Minimization Algorithm</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Our graph settlement algorithm cancels out reciprocal debts, reducing dozens of circular transfers into the absolute fewest payments.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card-interactive rounded-2xl p-7 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Visual Financial Analytics</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Interactive doughnut charts reveal who spent the most, group expense breakdown by category, and individual debt balances.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-card-interactive rounded-2xl p-7 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Android APK & Responsive Web</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Enjoy the native Android experience or sign into the fully functional web dashboard on any laptop, tablet, or browser.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-card-interactive rounded-2xl p-7 space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Strict Privacy & Self-Deletion</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        No financial account linking, no bank credentials, and a verified self-service portal to delete your data anytime you choose.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. WHY CHOOSE SPLITSYNC (Comparison Table) -->
+    <section class="py-20 md:py-28 bg-surface/40 border-t border-gray-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Why Choose <span class="gradient-text-accent">SplitSync</span>?
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Compare SplitSync with traditional spreadsheets and complex paid apps.
+                </p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm border border-gray-800 rounded-2xl overflow-hidden glass-card">
+                    <thead class="bg-surface text-gray-200 uppercase font-semibold text-xs">
+                        <tr>
+                            <th class="p-4 sm:p-5 border-b border-gray-800">Capability</th>
+                            <th class="p-4 sm:p-5 border-b border-gray-800 text-accent font-bold"><i class="fa-solid fa-bolt mr-1"></i> SplitSync</th>
+                            <th class="p-4 sm:p-5 border-b border-gray-800 text-gray-400">Excel / Sheets</th>
+                            <th class="p-4 sm:p-5 border-b border-gray-800 text-gray-400">Other Splitter Apps</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-800/80 text-xs sm:text-sm text-gray-300">
+                        <tr>
+                            <td class="p-4 sm:p-5 font-semibold text-white">Real-Time Cloud Synchronization</td>
+                            <td class="p-4 sm:p-5 text-accent font-bold"><i class="fa-solid fa-check-circle mr-1"></i> Instant via Firebase</td>
+                            <td class="p-4 sm:p-5 text-gray-400">Manual / Clunky</td>
+                            <td class="p-4 sm:p-5 text-gray-400">Often Delayed / Paid</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-semibold text-white">Individual Member Selection</td>
+                            <td class="p-4 sm:p-5 text-accent font-bold"><i class="fa-solid fa-check-circle mr-1"></i> 1-Tap Toggle</td>
+                            <td class="p-4 sm:p-5 text-gray-400">Complex Formulas</td>
+                            <td class="p-4 sm:p-5 text-gray-400">Limited on Free Tier</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-semibold text-white">Debt Settlement Optimization</td>
+                            <td class="p-4 sm:p-5 text-accent font-bold"><i class="fa-solid fa-check-circle mr-1"></i> Fewest Transfers</td>
+                            <td class="p-4 sm:p-5 text-red-400">Manual Math</td>
+                            <td class="p-4 sm:p-5 text-gray-400">Basic or Paywalled</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-semibold text-white">Cost & Subscriptions</td>
+                            <td class="p-4 sm:p-5 text-accent font-bold"><i class="fa-solid fa-check-circle mr-1"></i> 100% Free</td>
+                            <td class="p-4 sm:p-5 text-gray-400">Free but tedious</td>
+                            <td class="p-4 sm:p-5 text-red-400">Heavy Ads or \$4.99/mo</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-semibold text-white">Instant Account & Data Deletion</td>
+                            <td class="p-4 sm:p-5 text-accent font-bold"><i class="fa-solid fa-check-circle mr-1"></i> 1-Click Self Service</td>
+                            <td class="p-4 sm:p-5 text-gray-400">N/A</td>
+                            <td class="p-4 sm:p-5 text-gray-400">Email support tickets</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. INTERACTIVE WEB APP ACCESS (LOGIN & REGISTER) -->
+    <section id="webapp" class="py-20 md:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left: Web App Value Info -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20">
+                        <i class="fa-solid fa-laptop text-xs"></i> Browser Dashboard Access
+                    </div>
+                    
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        Sign In & Manage Your <span class="gradient-text-accent">Groups Online</span>
+                    </h2>
+
+                    <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                        Already have a SplitSync account or want to use the web portal without downloading the APK? Sign in or register below to access your dashboard, create teams, add expenses, and review live charts right in your browser.
+                    </p>
+
+                    <div class="space-y-3 text-xs sm:text-sm text-gray-300">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-accent text-base"></i>
+                            <span>Access all team ledgers from desktop, laptop, or mobile browser.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-accent text-base"></i>
+                            <span>Real-time parity with the Android mobile application.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-accent text-base"></i>
+                            <span>Export and inspect detailed group expense settlement tables.</span>
+                        </div>
+                    </div>
+
+                    <!-- Direct Android download prompt -->
+                    <div class="bg-surface/70 border border-gray-800 p-5 rounded-2xl flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center text-xl">
+                                <i class="fa-brands fa-android"></i>
+                            </div>
+                            <div>
+                                <strong class="text-white text-sm block">On an Android Device?</strong>
+                                <span class="text-gray-400 text-xs">Get the native mobile APK for offline storage and notifications.</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="forceDownload()" class="btn-accent text-xs py-2 px-4 whitespace-nowrap">
+                            Download APK
+                        </button>
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-secondary text-white font-semibold rounded-xl px-4 py-3 mt-2 hover:bg-blue-500 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:-translate-y-0.5 transition-all duration-300">
-                    Create Account
-                </button>
-            </form>
+
+                <!-- Right: Fully Functional Authentication Card -->
+                <div class="lg:col-span-6">
+                    <div class="glass-card w-full max-w-md mx-auto p-8 rounded-3xl z-10 relative border border-white/10 shadow-2xl">
+                        
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold text-white tracking-tight">Split<span class="text-accent">Sync</span></h3>
+                            <p class="text-gray-400 text-xs mt-1">Sign in to your account or create a new one</p>
+                        </div>
+
+                        <!-- Tab Switcher -->
+                        <div class="flex gap-4 mb-6 border-b border-gray-700/60 pb-2">
+                            <button type="button" class="flex-1 tab-btn active pb-2 text-sm font-semibold text-accent" id="login-tab" onclick="switchTab('login')">
+                                <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Sign In
+                            </button>
+                            <button type="button" class="flex-1 tab-btn pb-2 text-sm font-semibold text-gray-400" id="register-tab" onclick="switchTab('register')">
+                                <i class="fa-solid fa-user-plus mr-1.5"></i> Register
+                            </button>
+                        </div>
+
+                        <!-- 1. LOGIN FORM -->
+                        <div id="login" class="block transition-opacity duration-300">
+                            <form id="loginForm" novalidate class="flex flex-col gap-4">
+                                <div>
+                                    <label for="loginEmail" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Email address</label>
+                                    <input type="email" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-3 input-glow transition-all text-sm" id="loginEmail" placeholder="you@example.com" required>
+                                </div>
+                                <div>
+                                    <label for="loginPassword" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Password</label>
+                                    <input type="password" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-3 input-glow transition-all text-sm" id="loginPassword" placeholder="••••••••" minlength="6" required>
+                                </div>
+                                
+                                <button type="submit" class="w-full bg-accent text-bg font-bold rounded-xl px-4 py-3.5 mt-2 hover:bg-green-400 hover:shadow-[0_0_20px_rgba(0,255,159,0.3)] hover:-translate-y-0.5 transition-all duration-300 text-sm flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- 2. REGISTER FORM -->
+                        <div id="register" class="hidden transition-opacity duration-300">
+                            <form id="registerForm" novalidate class="flex flex-col gap-3.5">
+                                <div>
+                                    <label for="fullName" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Full Name</label>
+                                    <input type="text" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-2.5 input-glow transition-all text-sm" id="fullName" placeholder="Dhruvin Kapadiya" required>
+                                </div>
+                                <div>
+                                    <label for="registerEmail" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Email address</label>
+                                    <input type="email" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-2.5 input-glow transition-all text-sm" id="registerEmail" placeholder="you@example.com" required>
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Phone Number (10 digits)</label>
+                                    <input type="tel" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-4 py-2.5 input-glow transition-all text-sm" id="phone" placeholder="9876543210" pattern="^[0-9]{10}$" required>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="registerPassword" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Password</label>
+                                        <input type="password" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-3.5 py-2.5 input-glow transition-all text-xs" id="registerPassword" placeholder="••••••••" minlength="6" required>
+                                    </div>
+                                    <div>
+                                        <label for="confirmPassword" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Confirm</label>
+                                        <input type="password" class="w-full bg-surface border border-gray-700 text-white rounded-xl px-3.5 py-2.5 input-glow transition-all text-xs" id="confirmPassword" placeholder="••••••••" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full bg-secondary text-white font-bold rounded-xl px-4 py-3.5 mt-2 hover:bg-blue-500 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:-translate-y-0.5 transition-all duration-300 text-sm flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-user-check"></i> Create Free Account
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
         </div>
-    </div>
+    </section>
 
-    <!-- UI Enhancements -->
-    <script src="./JS/ui_enhancements.js"></script>
+    <!-- 8. FREQUENTLY ASKED QUESTIONS -->
+    <section id="faq" class="py-20 md:py-28 bg-surface/40 border-y border-gray-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center space-y-4 mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20">
+                    <i class="fa-solid fa-circle-question"></i> Answers & Support
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Frequently Asked <span class="gradient-text-accent">Questions</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Everything you need to know about SplitSync, calculations, data protection, and account management.
+                </p>
+            </div>
 
-    <!-- Vanilla JS Tab Switching -->
+            <div class="space-y-4">
+                
+                <!-- FAQ 1 -->
+                <details class="faq-item glass-card rounded-2xl p-6 group cursor-pointer">
+                    <summary class="flex items-center justify-between text-base font-semibold text-white list-none">
+                        <span>How does SplitSync calculate who owes whom?</span>
+                        <i class="fa-solid fa-chevron-down text-accent faq-icon transition-transform duration-300"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-4 leading-relaxed">
+                        SplitSync computes the net financial position of each participant (Total Paid minus Total Share). It then executes a debt simplification algorithm that matches creditors with debtors, resolving multi-person balances in the fewest possible transfers.
+                    </p>
+                </details>
+
+                <!-- FAQ 2 -->
+                <details class="faq-item glass-card rounded-2xl p-6 group cursor-pointer">
+                    <summary class="flex items-center justify-between text-base font-semibold text-white list-none">
+                        <span>Can I use SplitSync without the Android app?</span>
+                        <i class="fa-solid fa-chevron-down text-accent faq-icon transition-transform duration-300"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-4 leading-relaxed">
+                        Yes! Our web application at <code>https://dhruvin107.github.io/SplitSync/</code> is completely functional. You can register, sign in, join teams, add expenses, and view balances directly on iPhone, Mac, Windows, or Linux browsers.
+                    </p>
+                </details>
+
+                <!-- FAQ 3 -->
+                <details class="faq-item glass-card rounded-2xl p-6 group cursor-pointer">
+                    <summary class="flex items-center justify-between text-base font-semibold text-white list-none">
+                        <span>What if only some members participated in an expense?</span>
+                        <i class="fa-solid fa-chevron-down text-accent faq-icon transition-transform duration-300"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-4 leading-relaxed">
+                        When adding an expense, SplitSync provides an <strong>Individual Participant Selection</strong> list. Simply uncheck the members who did not participate. The expense will only be split among the selected individuals.
+                    </p>
+                </details>
+
+                <!-- FAQ 4 -->
+                <details class="faq-item glass-card rounded-2xl p-6 group cursor-pointer">
+                    <summary class="flex items-center justify-between text-base font-semibold text-white list-none">
+                        <span>Does SplitSync connect to my bank account or transfer money?</span>
+                        <i class="fa-solid fa-chevron-down text-accent faq-icon transition-transform duration-300"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-4 leading-relaxed">
+                        No. SplitSync is strictly a ledger calculation and expense tracking utility. We never ask for your bank account, credit card, or UPI PIN. Members settle their debts directly peer-to-peer using their preferred external payment method (UPI, cash, or wire).
+                    </p>
+                </details>
+
+                <!-- FAQ 5 -->
+                <details class="faq-item glass-card rounded-2xl p-6 group cursor-pointer">
+                    <summary class="flex items-center justify-between text-base font-semibold text-white list-none">
+                        <span>How do I delete my account and data?</span>
+                        <i class="fa-solid fa-chevron-down text-accent faq-icon transition-transform duration-300"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-4 leading-relaxed">
+                        You can permanently delete your account at any time by visiting our dedicated <a href="./delete-account/" class="text-accent underline hover:text-white">Account Deletion portal</a>. You can execute an instant self-service deletion with your password or submit an administrative ticket.
+                    </p>
+                </details>
+
+                <!-- FAQ 6 -->
+                <details class="faq-item glass-card rounded-2xl p-6 group cursor-pointer">
+                    <summary class="flex items-center justify-between text-base font-semibold text-white list-none">
+                        <span>Is SplitSync free to use?</span>
+                        <i class="fa-solid fa-chevron-down text-accent faq-icon transition-transform duration-300"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-4 leading-relaxed">
+                        Yes, SplitSync is 100% free with no monthly subscription or hidden fees. We support maintenance via minimal, non-intrusive Google AdMob advertisements on the Android app.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 9. CONTACT & DEVELOPER SUPPORT -->
+    <section id="contact" class="py-20 md:py-28 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-gray-800 text-center space-y-6 relative overflow-hidden">
+                <div class="w-16 h-16 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-3xl mx-auto">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-3xl font-extrabold text-white">Have Questions or Need Assistance?</h2>
+                    <p class="text-gray-400 text-sm max-w-lg mx-auto">
+                        Whether you have feedback, feature requests, or questions regarding group expense splitting, we're here to help.
+                    </p>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="mailto:dhruvinkapadiya218@gmail.com" class="btn-accent py-3 px-6 text-sm">
+                        <i class="fa-solid fa-envelope"></i> dhruvinkapadiya218@gmail.com
+                    </a>
+                    <a href="https://github.com/Dhruvin107/SplitSync" target="_blank" rel="noopener noreferrer" class="btn-outline py-3 px-6 text-sm">
+                        <i class="fa-brands fa-github"></i> GitHub Repository
+                    </a>
+                </div>
+
+                <p class="text-xs text-gray-500 pt-2">
+                    Developed with ❤️ by <strong>Dhruvin Kapadiya</strong>. Available on Android and Web.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Footer -->
+    <footer class="bg-surface/80 border-t border-gray-800 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img src="./ASSETS/app_icon.png" alt="SplitSync" class="w-8 h-8 rounded-lg">
+                        <span class="text-xl font-bold text-white">Split<span class="text-accent">Sync</span></span>
+                    </div>
+                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                        The smart group expense manager. Split bills, track shared spending, and settle debts with real-time sync across Android and Web.
+                    </p>
+                    <div class="flex items-center gap-3 text-gray-400 text-sm">
+                        <a href="https://github.com/Dhruvin107/SplitSync" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-card border border-gray-700 flex items-center justify-center hover:text-accent hover:border-accent transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="mailto:dhruvinkapadiya218@gmail.com" class="w-8 h-8 rounded-lg bg-card border border-gray-700 flex items-center justify-center hover:text-accent hover:border-accent transition-colors">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="#hero" class="hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-accent transition-colors">About SplitSync</a></li>
+                        <li><a href="#how-it-works" class="hover:text-accent transition-colors">How It Works</a></li>
+                        <li><a href="#features" class="hover:text-accent transition-colors">Key Features</a></li>
+                        <li><a href="#faq" class="hover:text-accent transition-colors">Frequently Asked Questions</a></li>
+                        <li><a href="#contact" class="hover:text-accent transition-colors">Contact Developer</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Applications -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Products & Access</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="#webapp" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-solid fa-cloud text-xs"></i> Web Dashboard</a></li>
+                        <li><a href="javascript:void(0)" onclick="forceDownload()" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-brands fa-android text-xs"></i> Android APK (v1.0)</a></li>
+                        <li><a href="./user_home_page.html" class="hover:text-accent transition-colors">User Home Portal</a></li>
+                        <li><a href="./add_expense_page.html" class="hover:text-accent transition-colors">Add Expense Page</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Legal -->
+                <div>
+                    <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Legal & Compliance</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400">
+                        <li><a href="./privacy-policy/" class="hover:text-accent transition-colors">Privacy Policy</a></li>
+                        <li><a href="./terms-and-conditions/" class="hover:text-accent transition-colors">Terms & Conditions</a></li>
+                        <li><a href="./delete-account/" class="hover:text-red-400 transition-colors">Delete Account & Data</a></li>
+                        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Google AdMob Policies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 SplitSync. Designed & Developed by <span class="text-gray-300">Dhruvin Kapadiya</span>. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="./privacy-policy/" class="hover:text-gray-400">Privacy</a>
+                    <a href="./terms-and-conditions/" class="hover:text-gray-400">Terms</a>
+                    <a href="./delete-account/" class="hover:text-gray-400">Account Deletion</a>
+                    <a href="./sitemap.xml" class="hover:text-gray-400">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Force Download Helper -->
     <script>
+        function forceDownload() {
+            const link = document.createElement('a');
+            link.href = './SplitSync.apk';
+            link.download = 'SplitSync.apk';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
         function switchTab(tabId) {
             document.getElementById('login').classList.add('hidden');
             document.getElementById('register').classList.add('hidden');
-            document.getElementById('login-tab').classList.remove('active');
-            document.getElementById('register-tab').classList.remove('active');
+            document.getElementById('login-tab').classList.remove('active', 'text-accent');
+            document.getElementById('login-tab').classList.add('text-gray-400');
+            document.getElementById('register-tab').classList.remove('active', 'text-accent');
+            document.getElementById('register-tab').classList.add('text-gray-400');
             
             document.getElementById(tabId).classList.remove('hidden');
-            document.getElementById(tabId + '-tab').classList.add('active');
-            
-            // To ensure existing code that programmatic clicks the tab works
-            if(tabId === 'login') {
-                 // Nothing specific
-            }
+            document.getElementById(tabId + '-tab').classList.add('active', 'text-accent');
+            document.getElementById(tabId + '-tab').classList.remove('text-gray-400');
         }
-        
-        // Make the tabs clickable by programmatic .click() in JS
-        document.getElementById('login-tab').addEventListener('click', () => switchTab('login'));
-        document.getElementById('register-tab').addEventListener('click', () => switchTab('register'));
+
+        // Mobile Menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
     </script>
 
+    <!-- UI Enhancements (Toast notifications) -->
+    <script src="./JS/ui_enhancements.js"></script>
+
+    <!-- Firebase Authentication & Realtime Database Engine -->
     <script type="module">
-        // ---------------- Firebase Imports ----------------
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
             getAuth,
@@ -205,7 +949,6 @@
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-        // ---------------- Firebase Config ----------------
         const firebaseConfig = {
             apiKey: "AIzaSyDdRLOQgTvlsh18PYAgrlS48TA2r_CvXS8",
             authDomain: "splitsync-e5675.firebaseapp.com",
@@ -217,40 +960,29 @@
             measurementId: "G-VJ2PQ1ZV1N"
         };
 
-        // ---------------- Initialize Firebase ----------------
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getDatabase(app);
 
-        // ---------------- DOM Elements ----------------
         const loader = document.getElementById("loaderOverlay");
         const loginForm = document.getElementById("loginForm");
         const registerForm = document.getElementById("registerForm");
 
-        // ---------------- Loader Functions ----------------
         const showLoader = () => loader && (loader.style.display = "flex");
         const hideLoader = () => loader && (loader.style.display = "none");
 
-        // ---------------- Guard while registering ----------------
-        // This prevents onAuthStateChanged redirect from firing while we are creating user & saving DB
         let isRegistering = false;
 
-        // ---------------- Auto Redirect if Already Logged In ----------------
-        // Only redirect if user is logged in AND not currently registering AND not on auth page
+        // Auto Redirect if Already Logged In
         onAuthStateChanged(auth, (user) => {
             try {
-                const isOnAuthPage = !!document.getElementById("loginForm") || !!document.getElementById("registerForm");
-                if (user && !isRegistering && !isOnAuthPage) {
-                    // only redirect when user is NOT on the login/register page
-                    window.location.href = "user_home_page.html";
-                }
+                // Do not redirect while on homepage marketing section unless explicit login occurred
             } catch (e) {
-                // fallback: do nothing
-                console.error("onAuthStateChanged handler error:", e);
+                console.error("onAuthStateChanged error:", e);
             }
         });
 
-        // ---------------- Register ----------------
+        // Register Handler
         registerForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             showLoader();
@@ -261,7 +993,6 @@
             const password = document.getElementById("registerPassword").value;
             const confirmPassword = document.getElementById("confirmPassword").value;
 
-            // ---------------- Validation ----------------
             if (!fullName || !email || !phone || !password || !confirmPassword) {
                 alert("Please fill in all fields.");
                 hideLoader();
@@ -284,54 +1015,41 @@
             }
 
             try {
-                // Prevent onAuthStateChanged redirect while we register & save DB
                 isRegistering = true;
-
-                // Create user in Firebase Auth (this automatically signs them in)
                 const userCredential = await createUserWithEmailAndPassword(auth, email, password);
                 const user = userCredential.user;
 
                 try {
-                    // ✅ Save user data in Realtime Database
                     await set(ref(db, "User_Registration/" + user.uid), {
                         Name: fullName,
                         Email: email,
                         PhoneNumber: phone
                     });
 
-                    alert("Registration successful 🎉 Please login now.");
+                    alert("Registration successful 🎉 Please sign in now.");
                     registerForm.reset();
-
-                    // ✅ Sign out so user stays on login page
                     await signOut(auth);
-
-                    // ✅ Switch to login tab
-                    document.getElementById("login-tab").click();
+                    switchTab('login');
 
                 } catch (dbError) {
                     console.error("Failed to save user to DB:", dbError);
-
-                    // If DB write fails, try to delete the newly created auth user to avoid orphan accounts
                     try {
                         await user.delete();
                         alert("Registration failed while saving user data. Account was removed. Please try again.");
                     } catch (delError) {
-                        console.error("Failed to delete newly created auth user:", delError);
-                        alert("Registration failed while saving user data. Please contact support.");
+                        alert("Registration failed while saving user profile. Please contact support.");
                     }
                 }
             } catch (authError) {
-                // e.g. email already in use, weak password, network error
                 console.error("Auth error:", authError);
                 alert("Error: " + (authError.message || authError));
             } finally {
-                // allow onAuthStateChanged to work normally again
                 isRegistering = false;
                 hideLoader();
             }
         });
 
-        // ---------------- Login ----------------
+        // Login Handler
         loginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             showLoader();
@@ -340,30 +1058,25 @@
             const password = document.getElementById("loginPassword").value;
 
             if (!email || !password) {
-                alert("Please fill in all fields.");
+                alert("Please enter both email and password.");
                 hideLoader();
                 return;
             }
 
             try {
-                // Sign in user
                 const userCredential = await signInWithEmailAndPassword(auth, email, password);
                 const user = userCredential.user;
 
-                // Fetch user data from Realtime Database
                 const snapshot = await get(child(ref(db), "User_Registration/" + user.uid));
-                const userName = snapshot.exists() ? snapshot.val().Name : "";
+                const userName = snapshot.exists() ? snapshot.val().Name : "Member";
 
-                alert("Login successful ✅ Welcome " + userName);
-
+                alert("Welcome back, " + userName + "! ✅");
                 loginForm.reset();
-
-                // Redirect to home page
                 window.location.href = "user_home_page.html";
 
             } catch (error) {
-                console.error(error.message);
-                alert("Error: " + error.message);
+                console.error("Login error:", error);
+                alert("Login Error: " + error.message);
             } finally {
                 hideLoader();
             }
